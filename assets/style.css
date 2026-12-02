@@ -161,7 +161,7 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column}
 .card .btn{width:100%}
 .fine{max-width:76ch;font-size:13px;color:var(--soft);margin-top:16px}
-/* bonusy: jeden panel, dva rovnaké stĺpce; riadok = hodnota + čo to je + podmienka */
+/* bonusy: jeden panel, dva rovnaké stĺpce; riadok = veta, ktorá sa začína hodnotou, pod ňou podmienka */
 .deals{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;background:var(--card);border:1px solid var(--line)}
 .deal{display:flex;flex-direction:column;padding:36px}
 .deal + .deal{border-left:1px solid var(--line)}
@@ -170,10 +170,10 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .deal-h h3{font-size:28px;font-weight:800;letter-spacing:-.02em}
 .deal-h span{font-size:15px;color:var(--soft)}
 .rewards{list-style:none;margin:0 0 28px;padding:0;flex:1}
-.rewards li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px;align-items:baseline;padding:16px 0}
+.rewards li{padding:16px 0}
 .rewards li + li{border-top:1px solid var(--line)}
-.val{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
-.rewards strong{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.val{margin-right:.15em;font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.rewards strong{display:block;font-size:18px;font-weight:600;line-height:1.3}
 .rewards span{font-size:15px;color:var(--muted)}
 .rewards a{font-size:15px;color:var(--muted);text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:4px;transition:color .15s}
 .rewards a:hover{color:var(--ink)}
@@ -530,6 +530,6 @@ details.closing > summary::after{transform:none}
 }
 @media (max-width:720px){
   .deal{padding:24px 20px}
-  .rewards li{grid-template-columns:76px minmax(0,1fr);gap:14px}
   .val{font-size:22px}
+  .rewards strong{font-size:17px}
 }
