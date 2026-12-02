@@ -115,7 +115,7 @@ html[data-theme="light"] .knob .i-moon{opacity:0;transform:rotate(90deg)}
 .code button:hover{background:var(--sun);color:var(--sun-ink)}
 .code button.ok{background:var(--green);color:#06210f;transform:scale(1.05)}
 .alt{font-size:14px;color:var(--soft)}
-.alt a,.box a{font-weight:700;color:var(--ink);border-bottom:2px solid var(--sun)}
+.alt a,.fine a{font-weight:700;color:var(--ink);border-bottom:2px solid var(--sun)}
 .daily{display:flex;align-items:center;gap:14px;max-width:480px;margin-top:22px;padding:14px 16px;border-radius:18px;background:var(--lilac)}
 .daily .gift{width:38px;height:38px;border-radius:11px;background:var(--discord);display:grid;place-items:center;color:#fff;flex:none}
 .daily:hover .gift svg{animation:wiggle .6s}
@@ -160,14 +160,22 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .card-h .lg{width:34px;height:34px;border-radius:9px;background:#000;object-fit:contain;padding:5px}
 .card-h h3{font-size:26px;font-weight:800}
 .tag{margin-left:auto;font-size:13px;font-weight:600;background:var(--card-2);padding:4px 10px;border-radius:999px;white-space:nowrap}
-.perks{list-style:none;padding:0;margin:0 0 24px;flex:1}
-.perks li{position:relative;padding-left:32px;margin-bottom:14px;font-weight:700;line-height:1.35}
-.perks li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' stroke='%2315171b' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.perks li span{display:block;font-weight:400;font-size:15px;color:var(--muted)}
-.perks li a{font-size:15px;font-weight:600;border-bottom:2px solid var(--sun)}
 .card .btn{width:100%}
-.box{font-size:15px;color:var(--muted);background:var(--card-2);border-radius:14px;padding:14px 16px;margin-top:16px}
 .fine{font-size:13px;color:var(--soft);margin-top:14px}
+/* bonusy: riadok = jedna odmena, hodnota vľavo */
+.deals{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.deal{padding:32px;border-radius:28px}
+.deal-main{border-color:var(--cream-line)}
+.rewards{list-style:none;margin:0 0 26px;padding:0;flex:1}
+.rewards li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.rewards li:last-child{border-bottom:1px solid var(--line)}
+.val{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.val small{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:0;color:var(--soft)}
+.deal-main .val{color:var(--sun)}
+html[data-theme="light"] .deal-main .val{color:var(--ink)}
+.rewards strong{display:block;font-size:17px;font-weight:700;line-height:1.3}
+.rewards span{font-size:15px;color:var(--muted)}
+.rewards a{font-size:15px;font-weight:600;border-bottom:2px solid var(--sun)}
 
 .more{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:72px}
 .more .card{flex-direction:row;gap:22px;align-items:center;transition:transform .2s,border-color .2s}
@@ -409,6 +417,7 @@ html[data-theme="light"]{--kick:#1c9e00}
 .bc.i-discord{color:var(--dc-hi)}
 .bc.i-kick{color:var(--kick)}
 .bc.i-youtube{color:#ff0033}
+.bc.i-instagram{color:#ff0069}
 .chip .ico{width:17px;height:17px}
 .frow .soc a{display:inline-flex;align-items:center;gap:7px}
 .frow .soc .ico{width:16px;height:16px}
@@ -421,7 +430,7 @@ html[data-theme="light"]{--kick:#1c9e00}
 details.closing > summary::after{transform:none}
 
 /* ---------- menšie obrazovky ---------- */
-.grid2 > *,.more > *,.more .card > div,.hero > *,.dc > *,.lv > *{min-width:0}
+.deals > *,.grid2 > *,.more > *,.more .card > div,.hero > *,.dc > *,.lv > *{min-width:0}
 @media (max-width:1180px){
   nav{gap:8px 18px}
   .links{gap:18px;margin-left:4px}
@@ -485,4 +494,12 @@ details.closing > summary::after{transform:none}
   .bar i{transform:none}
   .rv{opacity:1}
   html{scroll-behavior:auto}
+}
+@media (max-width:860px){
+  .deals{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .deal{padding:22px}
+  .rewards li{grid-template-columns:92px minmax(0,1fr);gap:12px}
+  .val{font-size:26px}
 }
