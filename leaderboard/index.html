@@ -53,24 +53,26 @@
     <div>
       <h1 class="page-title">Leaderboard</h1>
       <p class="page-lead">Hraj pod kódom ZIAMW a bojuj o $78,000 tento mesiac. Vypláca sa vždy 1. v mesiaci.</p>
-      <p class="live"><i></i><span data-race-live>Preteky bežia</span></p>
     </div>
-    <div class="period" role="group" aria-label="Vyber mesiac" data-period-wrap>
+    <div class="ends" data-ends>
+      <p class="live"><i></i><span data-race-live>Preteky bežia</span></p>
+      <div class="timer" data-countdown aria-label="Do konca pretekov">
+        <span><b data-d>00</b>dní</span><span><b data-h>00</b>hod</span><span><b data-m>00</b>min</span><span><b data-s>00</b>sek</span>
+      </div>
+    </div>
+  </div>
+  <div class="board-bar">
+    <div class="seg seg-b" role="group" aria-label="Vyber leaderboard">
+      <button type="button" data-board="roobet" aria-pressed="true"><span class="blogo"><img src="assets/logo-roobet.svg" alt=""></span>Roobet <small>$75,000</small></button>
+      <button type="button" data-board="kingcase" aria-pressed="false"><span class="blogo"><img src="assets/logo-kingcase.svg" alt=""></span>KingCase <small>$3,000</small></button>
+    </div>
+    <div class="seg" role="group" aria-label="Vyber mesiac" data-period-wrap>
       <button type="button" data-period="current" aria-pressed="true">Tento mesiac</button>
       <button type="button" data-period="last" aria-pressed="false">Minulý mesiac</button>
     </div>
   </div>
-  <div class="tabs" role="group" aria-label="Vyber leaderboard">
-    <button type="button" class="tab" data-board="roobet" aria-pressed="true">
-      <span class="tab-head"><span class="blogo"><img src="assets/logo-roobet.svg" alt=""></span><b>Roobet</b></span><span class="tab-sub">$75,000 mesačne</span>
-    </button>
-    <button type="button" class="tab" data-board="kingcase" aria-pressed="false">
-      <span class="tab-head"><span class="blogo"><img src="assets/logo-kingcase.svg" alt=""></span><b>KingCase</b></span><span class="tab-sub">$3,000 mesačne</span>
-    </button>
-  </div>
   <p class="board-meta" data-board-meta aria-live="polite"> </p>
-  <div class="podium" id="podium"></div>
-  <div class="rows" id="rows"><p class="notice">Načítavam leaderboard…</p></div>
+  <ol class="lb" id="rows"><li class="notice">Načítavam leaderboard…</li></ol>
   <button type="button" class="more-btn" data-more aria-expanded="false" hidden></button>
   <div class="cut">
     <p data-cut-text> </p>

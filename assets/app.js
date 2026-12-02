@@ -48,20 +48,33 @@
     return mins < 1 ? 'práve teraz' : mins < 60 ? 'pred ' + mins + ' min' : 'pred ' + Math.round(mins / 60) + ' h';
   }
 
-  function podium(n, row, prize) {
-    var c = el('article', 'p p' + n);
-    c.appendChild(el('span', 'place', n + '. miesto'));
-    c.appendChild(el('span', 'who', row ? row.user : 'Voľné miesto'));
-    c.appendChild(el('span', 'amt', 'Pretočené ' + m2.format(row ? num(row.wagered) : 0)));
-    var win = row && row.prize != null ? row.prize : prize;
-    c.appendChild(el('span', 'win', win != null ? m0.format(num(win)) : ''));
-    return c;
+  /* Jeden riadok tabuľky. Prvé tri miesta majú navyše pruh: pretočené oproti prvému (top). */
+  function rowEl(r, paid, top, moves) {
+    var n = r.rank, big = n <= 3;
+    var li = el('li', 'r' + (big ? ' top t' + n : '') + (n > paid ? ' unpaid' : '') + (n > VISIBLE ? ' extra' : '') + (r.vacant ? ' vacant' : ''));
+    li.appendChild(el('span', 'rank', n));
+    var user = el('span', 'user'); user.appendChild(el('span', '', r.user));
+    var mv = moves ? Math.round(num(r.move)) : 0;
+    if (mv) {
+      var m = el('span', 'mv ' + (mv > 0 ? 'up' : 'dn'), Math.abs(mv));
+      m.title = 'O ' + Math.abs(mv) + (mv > 0 ? ' vyššie' : ' nižšie');
+      user.appendChild(m);
+    }
+    li.appendChild(user);
+    var wag = el('span', 'wag', (big ? 'Pretočené ' : '') + m2.format(num(r.wagered)));
+    if (big) {
+      var meter = el('span', 'meter'), bar = el('span', 'bar'), fill = el('i');
+      fill.style.setProperty('--w', top > 0 && !r.vacant ? Math.max(2, num(r.wagered) / top * 100) : 0);
+      bar.appendChild(fill); meter.appendChild(bar); meter.appendChild(wag); li.appendChild(meter);
+    } else { li.appendChild(wag); }
+    li.appendChild(el('span', 'prize', r.prize != null ? m0.format(num(r.prize)) : '–'));
+    return li;
   }
 
   function renderBoard() {
     var box = $('#rows');
     if (!box) { return; }
-    var pod = $('#podium'), more = $('[data-more]'), id = st.board, meta = BOARDS[id], key = lastKey();
+    var more = $('[data-more]'), id = st.board, meta = BOARDS[id], key = lastKey();
     if (st.period === 'last' && !key && !st.loading) { st.period = 'current'; }
     var past = st.period === 'last';
     var src = past ? st.past : st.data;
@@ -76,6 +89,7 @@
     $$('[data-board]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-board') === id)); });
     $$('[data-period]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-period') === st.period)); });
     $$('[data-period-wrap]').forEach(function (n) { n.hidden = !key; });
+    $$('[data-ends]').forEach(function (n) { n.hidden = past; });
     $$('[data-play]').forEach(function (a) { a.href = meta.link; });
 
     var list = $('#rules');
@@ -92,27 +106,34 @@
     else { cutText = cut ? 'Na platené miesto teraz stačí pretočiť ' + m2.format(num(cut.wagered)) + '.' : (healthy ? 'Platené miesta sú ešte voľné. Stačí akákoľvek stávka.' : ''); }
     setText('[data-cut-text]', cutText || ' ');
 
-    pod.textContent = ''; box.textContent = '';
-    box.className = 'rows' + (st.open ? ' open' : '');
+    /* pruhy a podčiarknutie sa rozbehnú len pri novom obsahu, nie pri každej obnove po 5 minútach */
+    var view = id + st.period + (rows.length ? 1 : 0);
+    box.textContent = '';
+    box.className = 'lb' + (st.open ? ' open' : '') + (view !== st.view ? ' anim' : '');
+    box.setAttribute('aria-busy', String(!!pending));
+    st.view = view;
 
     if (!rows.length) {
-      var msg = pending ? 'Načítavam leaderboard…' : past ? 'Výsledky za minulý mesiac zatiaľ nie sú.' : healthy ? 'Tento mesiac ešte nikto nestavil. Buď prvý.' : 'Leaderboard sa práve aktualizuje. Skús to o pár minút.';
-      if (healthy && !past) { [1, 2, 3].forEach(function (n) { pod.appendChild(podium(n, null, prizes[n - 1])); }); }
-      box.appendChild(el('p', 'notice', msg));
       more.hidden = true;
-      return;
+      if (pending) {
+        for (var i = 0; i < 6; i++) { var sk = el('li', 'r'); sk.setAttribute('aria-hidden', 'true'); sk.appendChild(el('span', 'sk')); box.appendChild(sk); }
+        return;
+      }
+      box.appendChild(el('li', 'notice', past ? 'Výsledky za minulý mesiac zatiaľ nie sú.' : healthy ? 'Tento mesiac ešte nikto nestavil. Buď prvý.' : 'Leaderboard sa práve aktualizuje. Skús to o pár minút.'));
+      if (!healthy || past) { return; }
+      /* prázdny mesiac: tabuľka ukáže, o čo sa hrá */
+      rows = prizes.slice(0, VISIBLE).map(function (p, n) { return { rank: n + 1, user: 'Voľné miesto', wagered: 0, prize: p, vacant: true }; });
     }
-    [1, 2, 3].forEach(function (n) { pod.appendChild(podium(n, rows[n - 1] || null, prizes[n - 1])); });
-    var cutShown = false;
-    rows.slice(3).forEach(function (r) {
+    var top = rows.length ? num(rows[0].wagered) : 0, cutShown = false;
+    rows.forEach(function (r) {
       var extra = r.rank > VISIBLE ? ' extra' : '';
-      if (r.rank > paid && !cutShown) { cutShown = true; box.appendChild(el('div', 'cutline' + extra, 'Tu končia platené miesta')); }
-      var row = el('div', 'r' + (r.rank > paid ? ' unpaid' : '') + extra);
-      row.appendChild(el('span', 'rank', r.rank));
-      var user = el('span', 'user'); user.appendChild(el('span', '', r.user)); row.appendChild(user);
-      row.appendChild(el('span', 'wag', m2.format(num(r.wagered))));
-      row.appendChild(el('span', 'prize', r.prize != null ? m0.format(num(r.prize)) : '–'));
-      box.appendChild(row);
+      if (r.rank === 4) {
+        var h = el('li', 'r lb-h'); h.setAttribute('aria-hidden', 'true');
+        ['#', 'Hráč', 'Pretočené', 'Výhra'].forEach(function (t) { h.appendChild(el('span', '', t)); });
+        box.appendChild(h);
+      }
+      if (r.rank > paid && !cutShown) { cutShown = true; box.appendChild(el('li', 'cutline' + extra, 'Tu končia platené miesta')); }
+      box.appendChild(rowEl(r, paid, top, !past));
     });
     more.hidden = rows.length <= VISIBLE;
     more.textContent = st.open ? 'Zobraziť menej' : 'Zobraziť všetkých ' + rows.length + ' miest';
