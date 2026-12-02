@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<meta name="theme-color" content="#14120e">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -16,8 +18,8 @@
 <div class="topbar">
   <span>Bonusy si vyzdvihneš na Discorde, každý deň rozdávam 100 free spinov</span>
   <span class="sep"></span>
-  <span><b>9 900</b> členov</span>
-  <a class="btn btn-dc" href="https://discord.gg/otocky">💬 Pridať sa na discord.gg/otocky</a>
+  <span><b data-members>9 900</b> členov</span>
+  <a class="btn btn-dc" href="https://discord.gg/otocky"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Pridať sa na discord.gg/otocky</a>
 </div>
 
 <header>
@@ -27,12 +29,17 @@
       <a href="leaderboard/">Leaderboard</a>
       <a href="#bonus">Bonusy</a>
       <a href="vip-transfer/">VIP transfer</a>
+      <a href="#live">Naživo</a>
       <a href="#start">Ako začať</a>
       <a href="#faq">Otázky</a>
     </div>
     <div class="nav-r">
+      <button class="theme" id="theme" type="button" aria-label="Prepnúť svetlý a tmavý režim" title="Svetlý / tmavý režim">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
       <a class="lang" href="https://ziamwrewards.com/" hreflang="en" lang="en" title="English version">EN</a>
-      <a class="btn btn-dc" href="https://discord.gg/otocky">💬 Discord</a>
+      <a class="btn btn-dc" href="https://discord.gg/otocky"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Discord</a>
     </div>
   </nav>
 </header>
@@ -118,7 +125,7 @@
           <li><span class="n">2</span><strong>Otvor ticket na Discorde</strong></li>
           <li><span class="n">3</span><strong>Pošli screenshot levelu a wageru z druhého kasína</strong></li>
         </ol>
-        <a class="btn btn-dc" href="https://discord.gg/otocky" target="_blank" rel="noopener">💬 Overiť môj VIP transfer</a>
+        <a class="btn btn-dc" href="https://discord.gg/otocky" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Overiť môj VIP transfer</a>
       </div>
       <div class="risk">
         <h3>Nič neriskuješ</h3>
@@ -172,6 +179,7 @@
   </div>
 </footer>
 
+<script src="assets/site.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

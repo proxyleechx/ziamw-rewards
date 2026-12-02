@@ -1,5 +1,7 @@
 {
   "rewrites": [
-    { "source": "/api/leaderboard.php", "destination": "https://ziamwrewards.gg/api/leaderboard.php" }
+    { "source": "/api/leaderboard.php", "destination": "https://ziamwrewards.gg/api/leaderboard.php" },
+    { "source": "/api/kick.json", "destination": "https://kick.com/api/v2/channels/gambaziamw" },
+    { "source": "/api/yt.xml", "destination": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7bqG5bkVbIaOTaHDfvhxgA" }
   ]
 }

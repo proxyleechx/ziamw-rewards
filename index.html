@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<meta name="theme-color" content="#14120e">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -15,8 +17,8 @@
 <div class="topbar">
   <span>Bonusy si vyzdvihneš na Discorde, každý deň rozdávam 100 free spinov</span>
   <span class="sep"></span>
-  <span><b>9 900</b> členov</span>
-  <a class="btn btn-dc" href="https://discord.gg/otocky">💬 Pridať sa na discord.gg/otocky</a>
+  <span><b data-members>9 900</b> členov</span>
+  <a class="btn btn-dc" href="https://discord.gg/otocky"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Pridať sa na discord.gg/otocky</a>
 </div>
 
 <header>
@@ -26,58 +28,68 @@
       <a href="leaderboard/">Leaderboard</a>
       <a href="#bonus">Bonusy</a>
       <a href="vip-transfer/">VIP transfer</a>
+      <a href="#live">Naživo</a>
       <a href="#start">Ako začať</a>
       <a href="#faq">Otázky</a>
     </div>
     <div class="nav-r">
+      <button class="theme" id="theme" type="button" aria-label="Prepnúť svetlý a tmavý režim" title="Svetlý / tmavý režim">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
       <a class="lang" href="https://ziamwrewards.com/" hreflang="en" lang="en" title="English version">EN</a>
-      <a class="btn btn-dc" href="https://discord.gg/otocky">💬 Discord</a>
+      <a class="btn btn-dc" href="https://discord.gg/otocky"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Discord</a>
     </div>
   </nav>
 </header>
 
 <main>
 <section class="hero wrap">
-  <div>
-    <div class="live"><i></i><span id="race">Mesačné preteky bežia</span></div>
+  <div class="hero-l">
+    <a class="who" href="#live">
+      <img src="assets/ziamw.jpg" alt="" width="46" height="46">
+      <span><b>ZIAMW</b><small><i class="dot"></i><span data-who><span data-race-name>Preteky</span> bežia</span></small></span>
+    </a>
     <h1>Každý mesiac rozdávam
-      <span class="amount"><svg class="marker" aria-hidden="true" viewBox="0 0 400 44" preserveAspectRatio="none"><path d="M8 27C70 17 150 13 232 15s128 7 158 3" stroke="var(--sun)" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M40 37c80-6 170-8 250-5" stroke="var(--sun)" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/></svg><span>$78,000</span></span>
+      <span class="amount"><svg class="marker" aria-hidden="true" viewBox="0 0 400 44" preserveAspectRatio="none"><path pathLength="1" d="M8 27C70 17 150 13 232 15s128 7 158 3" stroke="var(--sun)" stroke-width="17" stroke-linecap="round" fill="none"/><path pathLength="1" d="M40 37c80-6 170-8 250-5" stroke="var(--sun)" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/></svg><span data-count>$78,000</span></span>
       <span class="sm">hráčom pod kódom ZIAMW</span>
     </h1>
     <p class="lead">Zaregistruj sa na Roobete alebo KingCase s kódom ZIAMW. Každá stávka ťa posúva v mesačnom leaderboarde.</p>
-    <a class="play" href="https://roobet.com/?ref=ziamw">
+    <a class="play" href="https://roobet.com/?ref=ziamw" target="_blank" rel="sponsored noopener">
       <img class="lg" src="assets/logo-roobet.svg" alt="">
       <span><b>Hrať na Roobete</b><small>kód ZIAMW, 100 free spinov za $1</small></span>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
+    <div class="code-row">
+      <div class="code"><span class="lbl">Kód</span><b>ZIAMW</b><button type="button" data-copy="ZIAMW">Kopírovať</button></div>
+      <p class="alt">Nejde ti roobet.com? Skús <a href="https://roobet.party/?ref=ziamw" target="_blank" rel="sponsored noopener">roobet.party</a></p>
+    </div>
     <div class="daily">
-      <span class="gift"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8S10 3 7.5 4.5 9 8 12 8zm0 0s2-5 4.5-3.5S15 8 12 8z"/></svg></span>
+      <span class="gift"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8S10 3 7.5 4.5 9 8 12 8zm0 0s2-5 4.5-3.5S15 8 12 8z"/></svg></span>
       <div><b>100 free spinov každý deň zadarmo</b>Denný giveaway na Discorde pre hráčov s kódom ZIAMW</div>
-      <a class="btn btn-dc" href="https://discord.gg/otocky">Pridať sa</a>
+      <a class="btn btn-dc" href="https://discord.gg/otocky" target="_blank" rel="noopener">Pridať sa</a>
     </div>
-    <p class="alt">Nejde ti roobet.com? Skús <a href="https://roobet.party/?ref=ziamw">roobet.party</a></p>
-    <div class="pill">
-      <span class="lbl">Do konca pretekov</span>
-      <div class="timer">
-        <div><b id="d">0</b><span>dní</span></div>
-        <div><b id="h">0</b><span>hod</span></div>
-        <div><b id="m">0</b><span>min</span></div>
-        <div><b id="s">0</b><span>sek</span></div>
+  </div>
+
+  <aside class="race" aria-label="Živé poradie leaderboardu">
+    <div class="race-h">
+      <div><b data-race-name>Preteky</b><small><i class="dot"></i>živé poradie na Roobete</small></div>
+      <div class="timer" data-countdown aria-label="Do konca pretekov">
+        <span><b data-d>00</b>dní</span><span><b data-h>00</b>hod</span><span><b data-m>00</b>min</span><span><b data-s>00</b>sek</span>
       </div>
-    </div><br>
-    <div class="pill code">
-      <span class="lbl">Kód</span><b>ZIAMW</b>
-      <button id="copy">Kopírovať</button>
     </div>
-  </div>
-  <div>
-    <img class="photo" src="assets/ziamw.jpg" alt="ZIAMW">
-    <div class="chips">
-      <a class="chip" href="https://kick.com/gambaziamw"><span class="tri" style="color:#53fc18"></span>Streamujem na Kicku</a>
-      <a class="chip" href="https://www.youtube.com/@GAMBAZIAMW"><span class="tri" style="color:#ff0033"></span>Streamy a videá na YouTube</a>
-      <a class="chip" href="https://discord.gg/otocky"><b>9 900</b> na Discorde</a>
+    <ol class="race-rows" id="race-rows">
+      <li class="rr"><span class="rk">1</span><span class="sk" style="width:55%"></span><span class="sk" style="width:70px"></span></li>
+      <li class="rr"><span class="rk">2</span><span class="sk" style="width:40%"></span><span class="sk" style="width:60px"></span></li>
+      <li class="rr"><span class="rk">3</span><span class="sk" style="width:48%"></span><span class="sk" style="width:60px"></span></li>
+      <li class="rr"><span class="rk">4</span><span class="sk" style="width:36%"></span><span class="sk" style="width:50px"></span></li>
+      <li class="rr"><span class="rk">5</span><span class="sk" style="width:44%"></span><span class="sk" style="width:50px"></span></li>
+    </ol>
+    <div class="race-f">
+      <p data-race-cut>Načítavam poradie…</p>
+      <a class="ul" href="leaderboard/">Celý leaderboard</a>
     </div>
-  </div>
+  </aside>
 </section>
 
 <section class="bonus wrap" id="bonus">
@@ -90,7 +102,7 @@
         <li>100 free spinov za $1<span>po pretočení $10 000 na slotoch</span></li>
         <li>$20 odo mňa<span>keď vložíš a pretočíš $50 za prvých 24 hodín</span></li>
         <li>$50 odo mňa<span>keď vložíš $250 a pretočíš $1 000 za prvých 24 hodín</span></li>
-        <li>VIP transfer a wager transfer zadarmo<br><a href="vip-transfer/">stačí si otvoriť ticket na Discorde →</a></li>
+        <li>VIP transfer a wager transfer zadarmo<br><a href="vip-transfer/">stačí si otvoriť ticket na Discorde</a></li>
       </ul>
       <a class="btn btn-sun" href="https://roobet.com/?ref=ziamw">Vyzdvihnúť na Roobete</a>
       <p class="box">Nejde ti roobet.com? Skús <a href="https://roobet.party/?ref=ziamw">roobet.party</a>. Je to záložná adresa Roobetu a kód ZIAMW platí aj tam.</p>
@@ -112,21 +124,21 @@
 
 <section class="more wrap">
   <a class="card" href="leaderboard/">
-    <svg class="art" width="150" height="105" viewBox="0 0 150 105" fill="none" stroke="#15171b" stroke-width="2.5" stroke-linejoin="round"><circle cx="40" cy="70" r="28" fill="#fbe2a0" stroke="none"/><rect x="20" y="62" width="26" height="36" rx="3" fill="#fff"/><rect x="58" y="40" width="26" height="58" rx="3" fill="#fff"/><rect x="96" y="18" width="26" height="80" rx="3" fill="var(--sun)"/><path d="M10 98h130"/></svg>
+    <svg class="art" width="150" height="105" viewBox="0 0 150 105" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"><circle cx="40" cy="70" r="28" fill="var(--blob)" stroke="none"/><rect x="20" y="62" width="26" height="36" rx="3" fill="var(--art-fill)"/><rect x="58" y="40" width="26" height="58" rx="3" fill="var(--art-fill)"/><rect x="96" y="18" width="26" height="80" rx="3" fill="var(--sun)"/><path d="M10 98h130"/></svg>
     <div>
       <small>Mesačný leaderboard</small>
       <div class="big">$78,000</div>
       <p>Každá stávka pod kódom ZIAMW ťa posúva v poradí. 30 miest berie výhru.</p>
-      <span class="ul">Pozrieť leaderboard →</span>
+      <span class="ul">Pozrieť leaderboard</span>
     </div>
   </a>
   <a class="card y" href="vip-transfer/">
-    <svg class="art" width="150" height="113" viewBox="0 0 150 113" fill="none" stroke="#15171b" stroke-width="2.5" stroke-linejoin="round"><rect x="14" y="20" width="96" height="62" rx="10" fill="#fff"/><rect x="40" y="38" width="96" height="62" rx="10" fill="var(--sun)"/><rect x="52" y="52" width="18" height="13" rx="2" fill="#fff"/><text x="104" y="88" font-size="13" font-weight="800" fill="#15171b" stroke="none">VIP</text></svg>
+    <svg class="art" width="150" height="113" viewBox="0 0 150 113" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"><rect x="14" y="20" width="96" height="62" rx="10" fill="var(--art-fill)"/><rect x="40" y="38" width="96" height="62" rx="10" fill="var(--sun)"/><rect x="52" y="52" width="18" height="13" rx="2" fill="var(--art-fill)"/><text x="104" y="88" font-size="13" font-weight="800" fill="var(--sun-ink)" stroke="none">VIP</text></svg>
     <div>
       <small>VIP</small>
       <h3>VIP a wager transfer zadarmo</h3>
       <p>Hráš inde? Prenes si rank a wager na Roobet. Stačí ticket na Discorde, starý účet ti ostáva.</p>
-      <span class="ul">Ako funguje transfer →</span>
+      <span class="ul">Ako funguje transfer</span>
     </div>
   </a>
 </section>
@@ -136,17 +148,17 @@
     <h2 class="sec-t">Ako začať</h2>
     <div class="grid3">
       <div class="step">
-        <div class="pic"><svg width="189" height="132" viewBox="0 0 189 132" fill="none" stroke="#15171b" stroke-width="2.5" stroke-linejoin="round"><circle cx="78" cy="78" r="34" fill="#fbe2a0" stroke="none"/><rect x="70" y="12" width="52" height="108" rx="10" fill="#fff"/><rect x="76" y="56" width="40" height="16" rx="3" fill="var(--sun)"/><text x="96" y="68" text-anchor="middle" font-size="9" font-weight="900" fill="#15171b" stroke="none">ZIAMW</text><path d="M138 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg></div>
+        <div class="pic"><svg width="189" height="132" viewBox="0 0 189 132" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"><circle cx="78" cy="78" r="34" fill="var(--blob)" stroke="none"/><rect x="70" y="12" width="52" height="108" rx="10" fill="var(--art-fill)"/><rect x="76" y="56" width="40" height="16" rx="3" fill="var(--sun)"/><text x="96" y="68" text-anchor="middle" font-size="9" font-weight="900" fill="var(--sun-ink)" stroke="none">ZIAMW</text><path d="M138 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg></div>
         <h3><i>1</i>Zaregistruj sa s kódom ZIAMW</h3>
         <p>Cez tlačidlo na tejto stránke, alebo zadaj ZIAMW do poľa referral code.</p>
       </div>
       <div class="step">
-        <div class="pic"><svg width="189" height="132" viewBox="0 0 189 132" fill="none" stroke="#15171b" stroke-width="2.5" stroke-linejoin="round"><path d="M40 22h96a8 8 0 0 1 8 8v50a8 8 0 0 1-8 8H76l-20 16V88H40a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="#fff"/><circle cx="70" cy="55" r="4" fill="#15171b"/><circle cx="88" cy="55" r="4" fill="#15171b"/><circle cx="106" cy="55" r="4" fill="#15171b"/><path d="M140 76l20 8v14c0 12-10 18-20 22-10-4-20-10-20-22V84z" fill="var(--sun)"/><path d="M132 98l6 6 10-12"/></svg></div>
+        <div class="pic"><svg width="189" height="132" viewBox="0 0 189 132" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"><path d="M40 22h96a8 8 0 0 1 8 8v50a8 8 0 0 1-8 8H76l-20 16V88H40a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="var(--art-fill)"/><circle cx="70" cy="55" r="4" fill="var(--ink)"/><circle cx="88" cy="55" r="4" fill="var(--ink)"/><circle cx="106" cy="55" r="4" fill="var(--ink)"/><path d="M140 76l20 8v14c0 12-10 18-20 22-10-4-20-10-20-22V84z" fill="var(--sun)"/><path d="M132 98l6 6 10-12"/></svg></div>
         <h3><i>2</i>Príď si na Discord po rolu</h3>
         <p>Otvor ticket, pošli meno z Roobetu a screenshot s overeným e-mailom a kódom. Rola ťa pustí do denného giveawayu.</p>
       </div>
       <div class="step">
-        <div class="pic"><svg width="189" height="132" viewBox="0 0 189 132" fill="none" stroke="#15171b" stroke-width="2.5" stroke-linejoin="round"><path d="M30 100c30-6 60-20 90-50" stroke-dasharray="4 6"/><rect x="40" y="84" width="22" height="26" rx="2" fill="#fff"/><rect x="72" y="70" width="22" height="40" rx="2" fill="#fff"/><rect x="104" y="48" width="22" height="62" rx="2" fill="var(--sun)"/><path d="M126 48V14"/><path d="M126 14h20l-6 7 6 7h-20" fill="var(--sun)"/><path d="M28 110h130"/></svg></div>
+        <div class="pic"><svg width="189" height="132" viewBox="0 0 189 132" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"><path d="M30 100c30-6 60-20 90-50" stroke-dasharray="4 6"/><rect x="40" y="84" width="22" height="26" rx="2" fill="var(--art-fill)"/><rect x="72" y="70" width="22" height="40" rx="2" fill="var(--art-fill)"/><rect x="104" y="48" width="22" height="62" rx="2" fill="var(--sun)"/><path d="M126 48V14"/><path d="M126 14h20l-6 7 6 7h-20" fill="var(--sun)"/><path d="M28 110h130"/></svg></div>
         <h3><i>3</i>Hraj a stúpaj</h3>
         <p>Stávky sa rátajú samy. Tabuľka sa obnovuje každých 30 minút.</p>
       </div>
@@ -168,13 +180,45 @@
   </section>
 </div>
 
+<section class="live-sec wrap" id="live">
+  <h2 class="sec-t">Sleduj ma naživo</h2>
+  <div class="lv">
+    <div class="frame">
+      <div class="kick-poster">
+        <img src="assets/ziamw.jpg" alt="">
+        <span class="kick-state" data-kick-state hidden></span>
+        <b data-kick-title>Stream na Kicku</b>
+        <p data-kick-sub>Pusti si ho priamo tu, nemusíš odchádzať zo stránky.</p>
+        <div class="row">
+          <button class="btn btn-kick" type="button" data-kick>Pustiť stream</button>
+          <a class="ul" href="https://kick.com/gambaziamw" target="_blank" rel="noopener">Otvoriť na Kicku</a>
+        </div>
+      </div>
+    </div>
+    <div class="lv-side">
+      <p class="lv-cap"><b>Najnovšie videá</b><a class="ul" href="https://www.youtube.com/@GAMBAZIAMW" target="_blank" rel="noopener">Celý kanál</a></p>
+      <ol class="yt" id="yt">
+        <li><span class="sk yt-sk"></span></li>
+        <li><span class="sk yt-sk"></span></li>
+        <li><span class="sk yt-sk"></span></li>
+      </ol>
+      <div class="socials">
+        <a class="chip" href="https://kick.com/gambaziamw" target="_blank" rel="noopener"><span class="tri" style="color:#53fc18"></span>Kick</a>
+        <a class="chip" href="https://www.youtube.com/@GAMBAZIAMW" target="_blank" rel="noopener"><span class="tri" style="color:#ff0033"></span>YouTube</a>
+        <a class="chip" href="https://www.instagram.com/z1amw/" target="_blank" rel="noopener">Instagram</a>
+        <a class="chip" href="https://x.com/ziamw1" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="dcw wrap">
   <div class="dc">
     <div>
-      <div class="n">9 900</div>
+      <div class="n" data-members>9 900</div>
       <h3>ľudí už je na Discorde</h3>
-      <div class="on"><i></i><b>645</b> online práve teraz</div>
-      <a class="btn btn-dc" href="https://discord.gg/otocky">💬 Pridať sa na discord.gg/otocky</a>
+      <div class="on"><i class="dot"></i><b data-online>645</b> online práve teraz</div>
+      <a class="btn btn-dc" href="https://discord.gg/otocky"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Pridať sa na discord.gg/otocky</a>
     </div>
     <ul>
       <li>Každý deň giveaway o 100 free spinov</li>
@@ -182,7 +226,7 @@
       <li>Návody na registráciu a krypto vklady</li>
       <li>Oznamy, keď idem live</li>
     </ul>
-    <svg class="art" width="170" height="136" viewBox="0 0 170 136" fill="none" stroke="#15171b" stroke-width="2.5" stroke-linejoin="round"><rect x="40" y="60" width="90" height="66" rx="3" fill="var(--sun)"/><rect x="32" y="44" width="106" height="20" rx="3" fill="#fff"/><path d="M85 44v82"/><path d="M85 44c-10-22-36-22-30-6 4 8 30 6 30 6zm0 0c10-22 36-22 30-6-4 8-30 6-30 6z" fill="#fff"/><path d="M20 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM150 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
+    <svg class="art" width="170" height="136" viewBox="0 0 170 136" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"><rect x="40" y="60" width="90" height="66" rx="3" fill="var(--sun)"/><rect x="32" y="44" width="106" height="20" rx="3" fill="var(--art-fill)"/><path d="M85 44v82"/><path d="M85 44c-10-22-36-22-30-6 4 8 30 6 30 6zm0 0c10-22 36-22 30-6-4 8-30 6-30 6z" fill="var(--art-fill)"/><path d="M20 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM150 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
   </div>
 </section>
 
@@ -207,27 +251,10 @@
       <a href="#bonus">Bonusy</a><a href="leaderboard/">Leaderboard</a><a href="vip-transfer/">VIP transfer</a>
       <div class="soc"><a href="https://discord.gg/otocky">Discord</a><a href="https://kick.com/gambaziamw">Kick</a><a href="https://www.youtube.com/@GAMBAZIAMW">YouTube</a><a href="https://www.instagram.com/z1amw/">Instagram</a><a href="https://x.com/ziamw1">X</a></div>
     </div>
-    <p class="legal"><b>18+</b><span>Hraj zodpovedne. ZIAMW Rewards nenesie zodpovednosť za prehry na kasínach a stávkových stránkach, na ktoré odkazuje. Za svoje stávky zodpovedáš sám. Ak ti hranie prerastá cez hlavu, pomoc nájdeš na <a href="https://www.begambleaware.org">begambleaware.org</a>. © <span id="yr"></span> ZIAMW</span></p>
+    <p class="legal"><b>18+</b><span>Hraj zodpovedne. ZIAMW Rewards nenesie zodpovednosť za prehry na kasínach a stávkových stránkach, na ktoré odkazuje. Za svoje stávky zodpovedáš sám. Ak ti hranie prerastá cez hlavu, pomoc nájdeš na <a href="https://www.begambleaware.org">begambleaware.org</a>. © <span data-year></span> ZIAMW</span></p>
   </div>
 </footer>
 
-<script>
-  const months=["Januárové","Februárové","Marcové","Aprílové","Májové","Júnové","Júlové","Augustové","Septembrové","Októbrové","Novembrové","Decembrové"];
-  const now0=new Date();
-  document.getElementById("race").textContent=months[now0.getMonth()]+" preteky bežia";
-  document.getElementById("yr").textContent=now0.getFullYear();
-  // odpočet do konca aktuálneho mesiaca (lokálny čas)
-  function tick(){
-    const now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,1);
-    let t=Math.max(0,Math.floor((end-now)/1000));
-    for(const [id,div] of [["d",86400],["h",3600],["m",60],["s",1]]){document.getElementById(id).textContent=Math.floor(t/div);t%=div}
-  }
-  tick();setInterval(tick,1000);
-  document.getElementById("copy").onclick=e=>{
-    navigator.clipboard.writeText("ZIAMW");
-    e.target.textContent="Skopírované ✓";
-    setTimeout(()=>e.target.textContent="Kopírovať",1500);
-  };
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
