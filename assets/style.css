@@ -22,6 +22,8 @@ html[data-theme="light"]{
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;font:400 17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* žiara v hero presahuje doprava; bez orezania tu sa stránka na mobile rozšírila */
+main{overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img,video,iframe{display:block;max-width:100%}
 h1,h2,h3,p{margin:0}
@@ -157,26 +159,25 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .bonus{padding-top:40px;padding-bottom:64px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column}
-.card-h{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.card-h .lg{width:34px;height:34px;border-radius:9px;background:#000;object-fit:contain;padding:5px}
-.card-h h3{font-size:26px;font-weight:800}
-.tag{margin-left:auto;font-size:13px;font-weight:600;background:var(--card-2);padding:4px 10px;border-radius:999px;white-space:nowrap}
 .card .btn{width:100%}
-.fine{font-size:13px;color:var(--soft);margin-top:14px}
-/* bonusy: riadok = jedna odmena, hodnota vľavo */
-.deals{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
-.deal{padding:32px;border-radius:28px}
-.deal-main{border-color:var(--cream-line)}
-.rewards{list-style:none;margin:0 0 26px;padding:0;flex:1}
-.rewards li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-.rewards li:last-child{border-bottom:1px solid var(--line)}
-.val{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1;white-space:nowrap}
-.val small{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:0;color:var(--soft)}
-.deal-main .val{color:var(--sun)}
-html[data-theme="light"] .deal-main .val{color:var(--ink)}
-.rewards strong{display:block;font-size:17px;font-weight:700;line-height:1.3}
+.fine{max-width:76ch;font-size:13px;color:var(--soft);margin-top:16px}
+/* bonusy: jeden panel, dva rovnaké stĺpce; riadok = hodnota + čo to je + podmienka */
+.deals{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;background:var(--card);border:1px solid var(--line)}
+.deal{display:flex;flex-direction:column;padding:36px}
+.deal + .deal{border-left:1px solid var(--line)}
+.deal-h{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.deal-h .lg{align-self:center;width:34px;height:34px;border-radius:9px;background:#000;object-fit:contain;padding:5px}
+.deal-h h3{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.deal-h span{font-size:15px;color:var(--soft)}
+.rewards{list-style:none;margin:0 0 28px;padding:0;flex:1}
+.rewards li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px;align-items:baseline;padding:16px 0}
+.rewards li + li{border-top:1px solid var(--line)}
+.val{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
+.rewards strong{display:block;font-size:17px;font-weight:600;line-height:1.35}
 .rewards span{font-size:15px;color:var(--muted)}
-.rewards a{font-size:15px;font-weight:600;border-bottom:2px solid var(--sun)}
+.rewards a{font-size:15px;color:var(--muted);text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:4px;transition:color .15s}
+.rewards a:hover{color:var(--ink)}
+.deal .btn{width:100%}
 
 .more{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:72px}
 .more .card{flex-direction:row;gap:22px;align-items:center;transition:transform .2s,border-color .2s}
@@ -525,9 +526,10 @@ details.closing > summary::after{transform:none}
 }
 @media (max-width:860px){
   .deals{grid-template-columns:1fr}
+  .deal + .deal{border-left:0;border-top:1px solid var(--line)}
 }
 @media (max-width:720px){
-  .deal{padding:22px}
-  .rewards li{grid-template-columns:92px minmax(0,1fr);gap:12px}
-  .val{font-size:26px}
+  .deal{padding:24px 20px}
+  .rewards li{grid-template-columns:76px minmax(0,1fr);gap:14px}
+  .val{font-size:22px}
 }
