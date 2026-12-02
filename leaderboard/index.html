@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard | ZIAMW Rewards</title>
+<base href="../">
+<!-- Assety (assets/ziamw.jpg, logo-roobet.svg, logo-kingcase.svg, video/*.mp4) skopíruj z pôvodnej stránky -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <span>Bonusy si vyzdvihneš na Discorde, každý deň rozdávam 100 free spinov</span>
+  <span class="sep"></span>
+  <span><b>9 900</b> členov</span>
+  <a class="btn btn-dc" href="https://discord.gg/otocky">💬 Pridať sa na discord.gg/otocky</a>
+</div>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="./"><span class="z">Z</span>ZIAMW <span class="r">Rewards</span></a>
+    <div class="links">
+      <a href="leaderboard/">Leaderboard</a>
+      <a href="#bonus">Bonusy</a>
+      <a href="vip-transfer/">VIP transfer</a>
+      <a href="#start">Ako začať</a>
+      <a href="#faq">Otázky</a>
+    </div>
+    <div class="nav-r">
+      <a class="lang" href="https://ziamwrewards.com/" hreflang="en" lang="en" title="English version">EN</a>
+      <a class="btn btn-dc" href="https://discord.gg/otocky">💬 Discord</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="sub wrap" id="leaderboard">
+  <div class="board-head">
+    <div>
+      <h1 class="page-title">Leaderboard</h1>
+      <p class="page-lead">Hraj pod kódom ZIAMW a bojuj o $78,000 tento mesiac. Vypláca sa vždy 1. v mesiaci.</p>
+      <p class="live"><i></i><span data-race-live>Preteky bežia</span></p>
+    </div>
+    <div class="period" role="group" aria-label="Vyber mesiac" data-period-wrap>
+      <button type="button" data-period="current" aria-pressed="true">Tento mesiac</button>
+      <button type="button" data-period="last" aria-pressed="false">Minulý mesiac</button>
+    </div>
+  </div>
+  <div class="tabs" role="group" aria-label="Vyber leaderboard">
+    <button type="button" class="tab" data-board="roobet" aria-pressed="true">
+      <span class="tab-head"><span class="blogo"><img src="assets/logo-roobet.svg" alt=""></span><b>Roobet</b></span><span class="tab-sub">$75,000 mesačne</span>
+    </button>
+    <button type="button" class="tab" data-board="kingcase" aria-pressed="false">
+      <span class="tab-head"><span class="blogo"><img src="assets/logo-kingcase.svg" alt=""></span><b>KingCase</b></span><span class="tab-sub">$3,000 mesačne</span>
+    </button>
+  </div>
+  <p class="board-meta" data-board-meta aria-live="polite"> </p>
+  <div class="podium" id="podium"></div>
+  <div class="rows" id="rows"><p class="notice">Načítavam leaderboard…</p></div>
+  <button type="button" class="more-btn" data-more aria-expanded="false" hidden></button>
+  <div class="cut">
+    <p data-cut-text> </p>
+    <a class="btn btn-sun" data-play href="https://roobet.com/?ref=ziamw" target="_blank" rel="sponsored noopener">Chcem byť v tabuľke</a>
+  </div>
+  <details class="rules">
+    <summary>Čo sa ráta?</summary>
+    <ul id="rules"></ul>
+  </details>
+  <noscript><p class="notice">Živý leaderboard potrebuje zapnutý JavaScript. Aktuálne poradie nájdeš aj na Discorde.</p></noscript>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <a class="logo" href="./"><span class="z">Z</span>ZIAMW Rewards</a>
+      <a href="#bonus">Bonusy</a><a href="leaderboard/">Leaderboard</a><a href="vip-transfer/">VIP transfer</a>
+      <div class="soc"><a href="https://discord.gg/otocky">Discord</a><a href="https://kick.com/gambaziamw">Kick</a><a href="https://www.youtube.com/@GAMBAZIAMW">YouTube</a><a href="https://www.instagram.com/z1amw/">Instagram</a><a href="https://x.com/ziamw1">X</a></div>
+    </div>
+    <p class="legal"><b>18+</b><span>Hraj zodpovedne. ZIAMW Rewards nenesie zodpovednosť za prehry na kasínach a stávkových stránkach, na ktoré odkazuje. Za svoje stávky zodpovedáš sám. Ak ti hranie prerastá cez hlavu, pomoc nájdeš na <a href="https://www.begambleaware.org">begambleaware.org</a>. © <span data-year></span> ZIAMW</span></p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

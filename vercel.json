@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/leaderboard.php", "destination": "https://ziamwrewards.gg/api/leaderboard.php" }
+  ]
+}
