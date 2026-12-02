@@ -1,25 +1,19 @@
 # ZIAMW Rewards: vizuál
 
-Svet: závodná časomiera a prenosová grafika. Stránka sama hovorí o „pretekoch“, tak vyzerá ako ich tabuľa.
+Teplý tmavý podklad, zaoblené tvary, jediný žltý akcent. Menej je viac: na úvodnej stránke je len ponuka, bonusy, tri kroky, kde ma nájdeš a otázky.
 
 ## Farby (`assets/style.css`, `:root`)
-- Asfalt `#000` (svetlý režim: betón `#f1f0ec`), panely `--card`.
-- Signálna žltá `--sun #ffc21a`: vždy ako celá plocha (pás „Ako začať“, VIP karta, 1. miesto, bežiaci pás), text na nej `#0a0a0a`.
-- Farby značiek len na ich vlastných plochách: Discord `#5865f2`, Kick `#53fc18`, YouTube `#ff0033`.
-- Zelená a červená len pre stav: online, posun v poradí.
+- Podklad `--bg`, karty `--card`, text `--ink` (krémová), tlmený `--muted` a `--soft`.
+- Žltá `--sun` len na hlavnej akcii, podčiarknutí sumy a odrážkach. Žiadne ďalšie farebné plochy.
+- Farby značiek len v ich logách (`.i-discord`, `.i-kick`, `.i-youtube`).
 - Tmavý režim je predvolený, svetlý cez `html[data-theme="light"]`.
 
-## Písmo
-- Nadpisy, čísla, tlačidlá: Barlow Condensed, kurzíva 900, verzálky.
-- Text: Schibsted Grotesk.
-
-## Tvary
-- Ostré rohy (`--r: 4px`), žiadne zaoblené karty ani tiene.
-- Tlačidlá a štítky sú šikmé tabule (`skewX(var(--skew))`), pri najazdení sa posunú doprava.
-- Šachovnica (`--check`) značí štart a cieľ: vrch časomiery, hranica platených miest.
-- Kód ZIAMW je evidenčné číslo (`.code`).
+## Tvary a písmo
+- Písmo Schibsted Grotesk. Karty majú zaoblenie 24 px, tlačidlá a štítky sú pilulky.
+- Hlavné tlačidlo je `.play`, ostatné `.btn` sú neutrálne.
 - Logá Discord, Kick, YouTube, Instagram, X sú v sprite na začiatku `<body>` (`#i-discord` …), z balíka simple-icons.
 
 ## Pohyb
-- Pri načítaní: dopočítanie sumy a rozbeh pruhov v časomiere.
-- Ostatné len ako odozva na akciu alebo pri prvom zobrazení sekcie. `prefers-reduced-motion` všetko vypína.
+- Pri načítaní sa dopočíta suma, dokreslí podčiarknutie a rozbehnú pruhy v poradí.
+- Otázky sa otvárajú plynule cez JS (`assets/site.js`), prepínač témy je posuvný.
+- `prefers-reduced-motion` všetko vypína.
