@@ -124,7 +124,11 @@
       var li = el('li', 'rr' + (i === 0 ? ' first' : ''));
       li.style.setProperty('--i', i);
       li.appendChild(el('span', 'rk', i + 1));
-      li.appendChild(el('span', 'nm', r ? r.user : 'Voľné miesto'));
+      var nm = el('span', 'nm');
+      nm.appendChild(el('span', '', r ? r.user : 'Voľné miesto'));
+      // posun v poradí od poslednej aktualizácie, ako na časomiere
+      if (r && num(r.move)) { nm.appendChild(el('span', 'mv ' + (r.move > 0 ? 'up' : 'dn'), Math.abs(r.move))); }
+      li.appendChild(nm);
       li.appendChild(el('span', 'pz', m0.format(num(r && r.prize != null ? r.prize : prizes[i]))));
       var bar = el('span', 'bar'), fill = el('i');
       fill.style.setProperty('--w', r && top ? Math.max(4, Math.round(num(r.wagered) / top * 100)) : 0);
