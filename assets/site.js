@@ -20,10 +20,10 @@
   function setTheme(t) {
     root.dataset.theme = t;
     try { localStorage.setItem('theme', t); } catch (e) { /* súkromný režim */ }
-    if (themeBtn) { themeBtn.setAttribute('aria-pressed', String(t === 'light')); }
+    if (themeBtn) { themeBtn.setAttribute('aria-checked', String(t === 'light')); }
   }
   if (themeBtn) {
-    themeBtn.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+    themeBtn.setAttribute('aria-checked', String(root.dataset.theme === 'light'));
     themeBtn.addEventListener('click', function () {
       var next = root.dataset.theme === 'light' ? 'dark' : 'light';
       if (!d.startViewTransition || calm) { setTheme(next); return; }
@@ -44,6 +44,30 @@
   var here = location.pathname.replace(/index\.html$/, '');
   $$('.links a').forEach(function (a) {
     if (a.getAttribute('href').indexOf('#') === -1 && a.pathname === here) { a.setAttribute('aria-current', 'page'); }
+  });
+
+  /* ---------- otázky: plynulé otvorenie a zatvorenie v každom prehliadači ---------- */
+  $$('details').forEach(function (box) {
+    var head = $('summary', box), body = head && head.nextElementSibling, anim = null;
+    if (!body || calm || !body.animate) { return; }
+    head.addEventListener('click', function (e) {
+      e.preventDefault();
+      // klik počas animácie ju preruší a otočí smer
+      if (anim) { anim.onfinish = null; anim.cancel(); }
+      var opening = !box.open || box.classList.contains('closing');
+      box.open = true;
+      box.classList.toggle('closing', !opening);
+      var cs = getComputedStyle(body);
+      var shut = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 };
+      var full = { height: body.offsetHeight + 'px', paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1 };
+      body.style.overflow = 'hidden';
+      anim = body.animate(opening ? [shut, full] : [full, shut], { duration: 340, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      anim.onfinish = function () {
+        anim = null;
+        body.style.overflow = '';
+        if (!opening) { box.open = false; box.classList.remove('closing'); }
+      };
+    });
   });
 
   /* ---------- objavenie pri skrolovaní ---------- */
