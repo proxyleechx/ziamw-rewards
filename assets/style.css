@@ -83,7 +83,7 @@ html[data-theme="light"] .knob .i-moon{opacity:0;transform:rotate(90deg)}
 @keyframes reveal{from{clip-path:circle(0 at var(--tx,50%) var(--ty,0))}to{clip-path:circle(150vmax at var(--tx,50%) var(--ty,0))}}
 
 /* hero */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px 28px;align-items:center;padding-top:56px;padding-bottom:88px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,568px);gap:40px 36px;align-items:center;padding-top:56px;padding-bottom:88px}
 .hero::before{content:"";position:absolute;z-index:-1;right:-12%;top:-8%;width:62%;height:110%;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
 .hero-l > *{animation:up .7s cubic-bezier(.2,.7,.2,1) backwards}
 .hero-l > :nth-child(2){animation-delay:.06s}.hero-l > :nth-child(3){animation-delay:.14s}.hero-l > :nth-child(4){animation-delay:.2s}.hero-l > :nth-child(5){animation-delay:.26s}.hero-l > :nth-child(6){animation-delay:.32s}
@@ -121,7 +121,7 @@ html[data-theme="light"] .knob .i-moon{opacity:0;transform:rotate(90deg)}
 .play .ico{margin-left:auto;width:24px;height:24px;transition:transform .2s}
 .play:hover .ico{transform:translateX(5px)}
 .code-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
-.code{display:inline-flex;align-items:center;gap:12px;background:var(--card);border:1px dashed var(--cream-line);border-radius:16px;padding:8px 8px 8px 16px}
+.code{position:relative;display:inline-flex;align-items:center;gap:12px;background:var(--card);border:1px dashed var(--cream-line);border-radius:16px;padding:8px 8px 8px 16px}
 .code .lbl{font-size:14px;font-weight:600;color:var(--soft)}
 .code b{font-size:22px;font-weight:900;letter-spacing:.06em}
 .code button{min-height:38px;padding:0 14px;border:0;border-radius:10px;background:var(--cream);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;transition:background .15s,transform .15s}
@@ -557,6 +557,13 @@ details.closing > summary::after{transform:none}
   .links{gap:18px;margin-left:4px}
   .links a{font-size:15px}
   .logo .r{display:none}
+}
+/* široké okno: karta poradia má 568 px, ľavému stĺpcu ostáva 500. Aby sa riadok s kódom zmestil na jeden riadok,
+   štítok „Kód" sa schová (čítačka ho stále prečíta) a poznámka vedľa je o stupeň menšia. */
+@media (min-width:1161px){
+  .code .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .code-row{gap:10px 12px}
+  .alt{font-size:13px}
 }
 /* pod 1160 px by širšia karta poradia zobrala miesto ľavému stĺpcu, tak sa vráti na 480 */
 @media (max-width:1160px){
