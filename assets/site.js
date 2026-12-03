@@ -22,7 +22,7 @@
     var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     if (!nav || nav.type !== 'reload') { return; }
     var moved = false, top = function () { if (!moved) { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } };
-    /* kotva na časť stránky (#live, #bonus…) sa z adresy odstráni; iné značky (#kingcase na leaderboarde) ostávajú */
+    /* kotva na časť stránky (#videa, #bonus…) sa z adresy odstráni; iné značky (#kingcase na leaderboarde) ostávajú */
     try {
       if (location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1)))) {
         history.replaceState(history.state, '', location.pathname + location.search);

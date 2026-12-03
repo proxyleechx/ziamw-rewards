@@ -302,7 +302,7 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .vcard.ready:not(.on):hover video{transform:scale(1.03)}
 .vcard.on .vcover,.vcard.on figcaption,.vcard.on::before,.vcard.on::after{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 
-/* naživo: YouTube (najnovšie video ako plagát; po kliknutí okno „odchádzaš na YouTube") + zoznam ďalších videí */
+/* videá: YouTube (najnovšie video ako plagát; po kliknutí okno „odchádzaš na YouTube") + zoznam ďalších videí */
 .live-sec{padding-top:84px;padding-bottom:84px}
 .lv{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
 .frame{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#0c0b08;border:1px solid var(--line)}
