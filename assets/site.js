@@ -167,6 +167,19 @@
     v.addEventListener('play', start);
   });
 
+  /* ---------- otázky: otáznik poskočí, keď sa otvorí odpoveď ---------- */
+  $$('.faq').forEach(function (faq) {
+    var qm = $('.qm', faq);
+    if (!qm || calm) { return; }
+    faq.addEventListener('toggle', function (e) {
+      if (!e.target.open) { return; }
+      qm.classList.remove('nod');
+      void qm.getBoundingClientRect();
+      qm.classList.add('nod');
+    }, true);
+    qm.addEventListener('animationend', function (e) { if (e.animationName === 'qm-nod') { qm.classList.remove('nod'); } });
+  });
+
   /* ---------- kopírovanie kódu ---------- */
   $$('[data-copy]').forEach(function (btn) {
     var label = btn.textContent;
