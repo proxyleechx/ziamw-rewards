@@ -280,7 +280,7 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .vcard.on .vcover,.vcard.on figcaption,.vcard.on::before,.vcard.on::after{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 
 /* naživo: Kick + YouTube */
-.live-sec{padding-top:84px}
+.live-sec{padding-top:84px;padding-bottom:84px}
 .lv{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
 .frame{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#0c0b08;border:1px solid var(--line)}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -313,16 +313,18 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .yt small{display:block;margin-top:4px;font-size:13px;color:var(--soft)}
 
 /* discord */
-.dcw{padding-top:56px;padding-bottom:84px}
-.dc{display:grid;grid-template-columns:1.2fr 1fr 170px;gap:24px 48px;align-items:center;background:var(--lilac);border:1px solid color-mix(in srgb,var(--discord) 35%,transparent);border-radius:28px;padding:46px}
-.dc .n{font-size:clamp(52px,6vw,72px);font-weight:900;color:var(--dc-hi);line-height:1;letter-spacing:-.03em}
-.dc h3{font-size:25px;font-weight:700;margin:6px 0 10px}
-.dc .on{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);margin-bottom:22px}
+/* Discord: karta v rovnakom duchu ako stream na Kicku (tmavý plagát so žiarou vo farbe značky), hneď pod ním
+   a v rovnakých stĺpcoch, aby zoznam sedel pod videami z YouTube */
+.dc{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px 18px;align-items:end;margin-top:18px;padding:clamp(18px,3vw,32px);border-radius:24px;border:1px solid var(--line);color:#fff;background:radial-gradient(90% 130% at 92% 0%,rgba(88,101,242,.42),transparent 62%),linear-gradient(160deg,#171a35,#0b0c12)}
+.dc-main{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.dc-logo{width:clamp(38px,5vw,56px);height:auto;margin-bottom:clamp(12px,2.2vw,26px);color:#98a1ff}
+.dc-on{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:700}
+.dc h3{font-size:clamp(24px,3.2vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.dc h3 span{color:#98a1ff}
+.dc .btn{margin-top:6px}
 .dc ul{list-style:none;padding:0;margin:0}
-.dc li{display:flex;gap:10px;padding:6px 0;font-size:16px;line-height:1.35}
+.dc li{display:flex;gap:10px;padding:6px 0;font-size:16px;line-height:1.35;color:#d9dcf2}
 .dc li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--discord) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.dc .art{animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
 
 /* otázky */
 .faq{display:grid;grid-template-columns:340px 1fr;gap:32px;padding-bottom:84px}
@@ -534,7 +536,6 @@ html[data-theme="light"]{--kick:#1c9e00}
 .lv-cap b .ico{width:24px;height:24px}
 .kick-logo{width:clamp(38px,5vw,56px);height:auto;margin-bottom:auto;color:#53fc18}
 .daily .gift .ico{width:22px;height:22px}
-.dc .art{width:150px;height:auto;justify-self:center}
 /* otázky sa otvárajú cez JS (assets/site.js); pri zatváraní sa ikona vráti hneď */
 details.closing > summary::after{transform:none}
 
@@ -559,8 +560,6 @@ details.closing > summary::after{transform:none}
   .hero::before{width:120%;right:-30%;top:40%;height:70%}
   .race{max-width:560px}
   .lv{grid-template-columns:1fr}
-  .dc{grid-template-columns:1fr 1fr}
-  .dc .art{display:none}
   .vx-panel{grid-template-columns:1fr;grid-template-areas:"head" "cards" "calc"}
   .perk-tiles,.rvip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .vhow-grid{grid-template-columns:1fr}
@@ -583,7 +582,7 @@ details.closing > summary::after{transform:none}
   .faq{gap:0}
   .faq-h{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:16px}
   .faq .faq-h .qm{flex:none;align-self:auto;width:52px;height:auto;min-height:0;margin:-6px 10px 0 0}
-  .dc{grid-template-columns:1fr;padding:28px}
+  .dc{grid-template-columns:1fr;gap:18px}
   .dc .btn{width:100%;white-space:normal;line-height:1.2;padding:10px 16px}
   .vgrid{grid-template-columns:1fr}
   /* na mobile sú karty pod sebou: na širokej ide tlačidlo do rohu k názvu, vysoká je orezaná a na celú výšku sa roztiahne až pri prehrávaní */
