@@ -75,7 +75,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.sec-t,.card,.step,.vgrid > div,.lv > *,.dc,.tiles li,.cmp-scroll,.risk,.vsteps li,.faq details').forEach(function (n) {
+    $$('.sec-t,.card,.deal,.step,.vgrid > div,.lv > *,.dc,.tiles li,.cmp-scroll,.risk,.vsteps li,.faq details').forEach(function (n) {
       if (n.closest('.tl')) { return; } /* kroky časovej osi majú vlastný nástup */
       n.style.setProperty('--i', Math.min(Array.prototype.indexOf.call(n.parentNode.children, n), 5));
       n.classList.add('rv');
@@ -121,6 +121,26 @@
       if (v.error || v.networkState === 3) { hide(); } else { v.addEventListener('error', hide); }
     });
   });
+
+  /* ---------- súhrn bonusov: suma sa dopočíta, keď príde do okna ---------- */
+  if (!calm && 'IntersectionObserver' in window) {
+    var sums = new IntersectionObserver(function (items) {
+      items.forEach(function (it) {
+        if (!it.isIntersecting) { return; }
+        var n = it.target, target = num(n.getAttribute('data-up')), t0 = performance.now(), done = false;
+        sums.unobserve(n);
+        (function step(t) {
+          if (done) { return; }
+          var p = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 3);
+          n.textContent = '$' + Math.round(target * e);
+          if (p < 1) { requestAnimationFrame(step); }
+        })(t0);
+        /* poistka: suma musí vždy skončiť na správnej hodnote, aj keď prehliadač počítanie pribrzdí */
+        setTimeout(function () { done = true; n.textContent = '$' + target; }, 1100);
+      });
+    }, { threshold: 0.6 });
+    $$('[data-up]').forEach(function (n) { sums.observe(n); });
+  }
 
   /* ---------- kopírovanie kódu ---------- */
   $$('[data-copy]').forEach(function (btn) {
