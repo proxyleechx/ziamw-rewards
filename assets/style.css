@@ -279,7 +279,7 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .vids{margin-top:56px}
 .vids h3{font-size:22px;margin-bottom:16px}
 .vgrid{display:grid;grid-template-columns:1fr 228px;gap:18px;align-items:start}
-.vslot{width:100%;display:block;object-fit:cover;border-radius:20px;background:#0c0b08;border:1px solid var(--line)}
+.vslot{width:100%;display:block;object-fit:cover;border-radius:20px;background:#0c0b08;border:1px solid var(--line);overflow:hidden;clip-path:inset(0 round 20px)}
 .vgrid .cap{font-weight:700;font-size:16px;margin-top:10px}
 .vgrid .cap span{font-weight:400;color:var(--soft);margin-left:6px}
 
