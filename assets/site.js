@@ -106,6 +106,22 @@
     steps.forEach(function (step) { seen.observe(step); });
   });
 
+  /* ---------- video návody: video, ktoré sa nenačíta, sa skryje; keď nezostane žiadne, zmizne celý blok ---------- */
+  $$('.vids').forEach(function (box) {
+    var vids = $$('video', box), left = vids.length;
+    vids.forEach(function (v) {
+      var done = false;
+      var hide = function () {
+        if (done) { return; }
+        done = true;
+        (v.closest('.vgrid > div') || v).hidden = true;
+        left -= 1;
+        if (!left) { box.hidden = true; }
+      };
+      if (v.error || v.networkState === 3) { hide(); } else { v.addEventListener('error', hide); }
+    });
+  });
+
   /* ---------- kopírovanie kódu ---------- */
   $$('[data-copy]').forEach(function (btn) {
     var label = btn.textContent;
