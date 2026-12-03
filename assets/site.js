@@ -75,7 +75,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.sec-t,.card,.deal,.step,.vgrid > div,.lv > *,.dc,.tiles li,.cmp-scroll,.risk,.vsteps li,.faq details').forEach(function (n) {
+    $$('.sec-t,.card,.deal,.step,.vcard,.lv > *,.dc,.tiles li,.cmp-scroll,.risk,.vsteps li,.faq details').forEach(function (n) {
       if (n.closest('.tl')) { return; } /* kroky časovej osi majú vlastný nástup */
       n.style.setProperty('--i', Math.min(Array.prototype.indexOf.call(n.parentNode.children, n), 5));
       n.classList.add('rv');
@@ -106,7 +106,7 @@
     steps.forEach(function (step) { seen.observe(step); });
   });
 
-  /* ---------- video návody: video, ktoré sa nenačíta, sa skryje; keď nezostane žiadne, zmizne celý blok ---------- */
+  /* ---------- video návody: video, ktoré neexistuje alebo sa nedá prehrať, sa skryje (výpadok siete nie); keď nezostane žiadne, zmizne celý blok ---------- */
   $$('.vids').forEach(function (box) {
     var vids = $$('video', box), left = vids.length;
     vids.forEach(function (v) {
@@ -114,11 +114,11 @@
       var hide = function () {
         if (done) { return; }
         done = true;
-        (v.closest('.vgrid > div') || v).hidden = true;
+        (v.closest('.vcard') || v).hidden = true;
         left -= 1;
         if (!left) { box.hidden = true; }
       };
-      if (v.error || v.networkState === 3) { hide(); } else { v.addEventListener('error', hide); }
+      if (v.error || v.networkState === 3) { hide(); } else { v.addEventListener('error', function () { if (!v.error || v.error.code === 4) { hide(); } }); }
     });
   });
 
@@ -141,6 +141,31 @@
     }, { threshold: 0.6 });
     $$('[data-up]').forEach(function (n) { sums.observe(n); });
   }
+
+  /* ---------- video návody: náhľad s tlačidlom prehrať; po ťuknutí zmizne a ostane bežný prehrávač ---------- */
+  $$('.vcard').forEach(function (card) {
+    var v = $('video', card), cap = $('figcaption', card), name = cap && $('b', cap);
+    if (!v || !cap) { return; }
+    var btn = el('button', 'vcover');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Prehrať video' + (name ? ': ' + name.textContent : ''));
+    btn.innerHTML = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.500 3.640A1 1 0 0 0 7 4.500z"/></svg></i>';
+    card.insertBefore(btn, cap);
+    card.classList.add('ready');
+    v.controls = false;
+    var start = function () {
+      if (card.classList.contains('on')) { return; }
+      card.classList.add('on');
+      v.controls = true;
+    };
+    btn.addEventListener('click', function () {
+      start();
+      var p = v.play();
+      if (p && p.catch) { p.catch(function () {}); }
+      v.focus();
+    });
+    v.addEventListener('play', start);
+  });
 
   /* ---------- kopírovanie kódu ---------- */
   $$('[data-copy]').forEach(function (btn) {

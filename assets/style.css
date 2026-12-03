@@ -278,10 +278,30 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 @keyframes tl-lit{from{opacity:.45}}
 .vids{margin-top:56px}
 .vids h3{font-size:22px;margin-bottom:16px}
-.vgrid{display:grid;grid-template-columns:1fr 228px;gap:18px;align-items:start}
-.vslot{width:100%;display:block;object-fit:cover;border-radius:20px;background:#0c0b08;border:1px solid var(--line);overflow:hidden;clip-path:inset(0 round 20px)}
-.vgrid .cap{font-weight:700;font-size:16px;margin-top:10px}
-.vgrid .cap span{font-weight:400;color:var(--soft);margin-left:6px}
+/* video návody: dve karty rovnakej výšky (16:9 a 9:16 vedľa seba); náhľad nesie názov, dĺžku a tlačidlo prehrať.
+   Náhľad skladá JS (.ready); bez neho ostáva bežný prehrávač s názvom hore. */
+.vgrid{display:grid;grid-template-columns:256fr 81fr;gap:18px;align-items:start}
+.vcard{position:relative;margin:0;aspect-ratio:16/9;border-radius:24px;overflow:hidden;clip-path:inset(0 round 24px);background:#0c0b08;border:1px solid var(--line);container-type:inline-size;isolation:isolate}
+.vcard.tall{aspect-ratio:9/16}
+.vcard video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:#0c0b08;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.vcard figcaption{position:absolute;inset:0 0 auto 0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,2.6cqi,14px);padding:clamp(16px,5cqi,30px);color:#fff;pointer-events:none;background:linear-gradient(rgba(12,11,8,.88),rgba(12,11,8,0))}
+.vcard figcaption b{max-width:13em;font-family:"Bricolage Grotesque","Schibsted Grotesk",system-ui,sans-serif;font-stretch:75%;font-variation-settings:"wdth" 75;font-weight:800;font-size:clamp(19px,10.5cqi,50px);line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+.vcard figcaption span{display:inline-flex;align-items:center;min-height:26px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.17);font-size:13px;font-weight:700}
+.vcard.ready figcaption{inset:auto 0 0 0;background:none}
+.vcard.ready::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(12,11,8,.1) 30%,rgba(12,11,8,.72) 62%,rgba(12,11,8,.96) 84%)}
+/* titulky vpálené do videa sa pod názvom rozmažú, aby sa s ním nebili */
+.vcard.ready::before{content:"";position:absolute;inset:56% 0 0 0;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(transparent,#000 50%);mask-image:linear-gradient(transparent,#000 50%)}
+.vcover{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:0;border:0;border-radius:inherit;background:none;color:inherit;cursor:pointer}
+.vcover i{display:grid;place-items:center;width:clamp(52px,20cqi,88px);aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--sun-ink);box-shadow:0 5px 0 var(--sun-d);transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+/* široká karta je nízka: názov aj tlačidlo sa merajú menším dielom šírky, aby si neprekážali */
+.vcard.wide figcaption b{font-size:clamp(22px,7cqi,50px)}
+.vcard.wide .vcover i{width:clamp(56px,11cqi,88px)}
+.vcover svg{width:38%;height:38%;margin-left:7%;fill:currentColor}
+.vcover:hover i{transform:translateY(-3px) scale(1.06);box-shadow:0 8px 0 var(--sun-d)}
+.vcover:active i{transform:translateY(3px);box-shadow:0 2px 0 var(--sun-d)}
+.vcover:focus-visible{outline-offset:-8px}
+.vcard.ready:not(.on):hover video{transform:scale(1.03)}
+.vcard.on .vcover,.vcard.on figcaption,.vcard.on::before,.vcard.on::after{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 
 /* naživo: Kick + YouTube */
 .live-sec{padding-top:84px}
@@ -573,7 +593,14 @@ details.closing > summary::after{transform:none}
   .dc{grid-template-columns:1fr;padding:28px}
   .dc .btn{width:100%;white-space:normal;line-height:1.2;padding:10px 16px}
   .vgrid{grid-template-columns:1fr}
-  .vgrid > div:last-child{max-width:228px}
+  /* na mobile sú karty pod sebou: na širokej ide tlačidlo do rohu k názvu, vysoká je orezaná a na celú výšku sa roztiahne až pri prehrávaní */
+  .vcard.wide .vcover{place-items:end;padding:16px}
+  .vcard.wide .vcover i{width:54px}
+  .vcard.wide figcaption{padding-right:84px}
+  .vcard.wide figcaption b{font-size:clamp(22px,8.6cqi,40px)}
+  .vcard.tall.ready{aspect-ratio:4/5;transition:aspect-ratio .45s cubic-bezier(.2,.7,.2,1)}
+  .vcard.tall.ready video{object-position:50% 0}
+  .vcard.tall.ready.on{aspect-ratio:9/16}
   .frame:has(.kick-poster){aspect-ratio:auto}
   .kick-poster{position:relative;min-height:250px}
   .kick-poster img{width:60px;height:60px}
