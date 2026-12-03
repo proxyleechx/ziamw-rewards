@@ -198,6 +198,41 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .step h3{display:flex;gap:10px;font-size:19px;font-weight:700;line-height:1.3}
 .step h3 i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font-size:13px;font-weight:800}
 .step p{color:var(--muted);font-size:16px;margin-top:6px}
+/* ako začať ako časová os: krúžky 1-2-3 spája linka, ktorá sa postupne vyplní */
+.tl{--g:18px;--step:.85s}
+.tl .step{--t:calc(var(--s,0)*var(--step));min-width:0}
+.rail{display:flex;align-items:center;margin:0 calc(var(--g)*-1) 12px 0}
+.tl .step:last-child .rail{margin-right:0}
+.rail i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font-size:15px;font-weight:800}
+.rail span{flex:1;height:4px;margin:0 8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.rail span::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--sun);transform-origin:0 0}
+.tl .pic .dr{stroke-dasharray:1}
+.tl .pic :is(.pp,.gr){transform-box:fill-box;transform-origin:50% 50%}
+.tl .pic .gr{transform-origin:50% 100%}
+/* čaká: krok ešte nie je na rade (len keď beží skript a pohyb nie je vypnutý) */
+.tl.wait .step:not(.run):not(.done) .rail i{background:var(--card-2);color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.tl.wait .step:not(.run):not(.done) .rail span::after{transform:scale(0)}
+.tl.wait .step:not(.run):not(.done) .pic svg{opacity:0}
+.tl.wait .step:not(.run):not(.done) :is(h3,p){opacity:.45}
+/* na rade: krúžok sa rozsvieti, obrázok sa dokreslí, linka dobehne k ďalšiemu kroku */
+.tl .step.run .rail i{animation:tl-dot .55s cubic-bezier(.3,1.6,.5,1) var(--t) both}
+.tl .step.run .rail span::after{animation:tl-line-x .65s cubic-bezier(.65,0,.35,1) calc(var(--t) + .3s) both}
+.tl .step.run .pic{animation:tl-card .6s cubic-bezier(.2,.8,.2,1) var(--t) both}
+.tl .step.run .pic svg{animation:tl-fade .25s linear var(--t) both}
+.tl .step.run .pic .dr{animation:tl-draw .75s ease-out calc(var(--t) + .1s + var(--d,0s)) both}
+.tl .step.run .pic .fd{animation:tl-fade .5s linear calc(var(--t) + .2s + var(--d,0s)) both}
+.tl .step.run .pic .pp{animation:tl-pop .5s cubic-bezier(.3,1.6,.5,1) calc(var(--t) + .4s + var(--d,0s)) both}
+.tl .step.run .pic .gr{animation:tl-rise .55s cubic-bezier(.2,.8,.2,1) calc(var(--t) + .25s + var(--d,0s)) both}
+.tl .step.run :is(h3,p){animation:tl-lit .5s linear calc(var(--t) + .15s) both}
+@keyframes tl-dot{0%{background-color:var(--card-2);color:var(--soft);transform:scale(.7);box-shadow:0 0 0 0 rgba(255,194,26,.55)}60%{background-color:var(--sun);color:var(--sun-ink);transform:scale(1.14)}100%{background-color:var(--sun);color:var(--sun-ink);transform:scale(1);box-shadow:0 0 0 14px rgba(255,194,26,0)}}
+@keyframes tl-line-x{from{transform:scaleX(0)}}
+@keyframes tl-line-y{from{transform:scaleY(0)}}
+@keyframes tl-card{0%{transform:translateY(10px)}45%{border-color:var(--sun)}100%{transform:none}}
+@keyframes tl-fade{from{opacity:0}}
+@keyframes tl-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes tl-pop{from{opacity:0;transform:scale(.4)}}
+@keyframes tl-rise{0%{opacity:0;transform:scaleY(0)}1%{opacity:1}}
+@keyframes tl-lit{from{opacity:.45}}
 .vids{margin-top:56px}
 .vids h3{font-size:22px;margin-bottom:16px}
 .vgrid{display:grid;grid-template-columns:1fr 228px;gap:18px;align-items:start}
@@ -482,6 +517,14 @@ details.closing > summary::after{transform:none}
   .lang{display:none}
   .logo .r{display:none}
   .grid2,.grid3,.faq{grid-template-columns:1fr}
+  .tl{--step:0s;gap:0}
+  .tl .step{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:14px;padding-bottom:34px}
+  .tl .step:last-child{padding-bottom:0}
+  .tl .step > :not(.rail){grid-column:2}
+  .rail{grid-column:1;grid-row:1 / span 3;flex-direction:column;margin:0 0 -34px}
+  .tl .step:last-child .rail{margin-bottom:0}
+  .rail span{width:4px;height:auto;margin:8px 0}
+  .tl .step.run .rail span::after{animation-name:tl-line-y}
   .faq{gap:0}
   .dc{grid-template-columns:1fr;padding:28px}
   .dc .btn{width:100%;white-space:normal;line-height:1.2;padding:10px 16px}
