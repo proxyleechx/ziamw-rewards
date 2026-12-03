@@ -166,20 +166,24 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 /* bonusy: jeden panel, dva rovnaké stĺpce; riadok = veta, ktorá sa začína hodnotou, pod ňou podmienka */
 /* Roobet a KingCase sú dve samostatné karty; každá má hore súhrn, koľko je navyše len za kód */
 .deals{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.deal{display:flex;flex-direction:column;padding:32px;border-radius:28px;background:var(--card);border:1px solid var(--line);transition:border-color .2s}
+.deal{display:flex;flex-direction:column;padding:24px 28px 26px;border-radius:28px;background:var(--card);border:1px solid var(--line);transition:border-color .2s}
 .deal:hover{border-color:var(--cream-line)}
-.sum{margin:10px 0 4px;padding:18px 22px 20px;border-radius:18px;background:var(--card-2)}
+.sum{margin:8px 0 4px;padding:14px 20px 14px;border-radius:18px;background:var(--card-2)}
 .deal-r .sum{background:var(--cream);box-shadow:inset 0 0 0 1px var(--cream-line)}
 .sum small{font-size:14px;font-weight:600;color:var(--soft)}
-.sum-n{margin:0 0 8px;font-size:22px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
-.sum-n b{display:inline-block;margin:0 .06em;padding:0 .04em;font-size:clamp(46px,5vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;background:linear-gradient(var(--sun),var(--sun)) 0 90%/100% .15em no-repeat}
-.sum-t{font-size:15px;color:var(--muted);max-width:34em}
+.sum-n{margin:0 0 10px;font-size:22px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.sum-n b{display:inline-block;margin:0 .06em;padding:0 .04em;font-size:clamp(42px,4.4vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;background:linear-gradient(var(--sun),var(--sun)) 0 90%/100% .15em no-repeat}
+/* z čoho sa suma skladá: stupne bonusu priamo v súhrne */
+.tiers{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid var(--line)}
+.deal-r .tiers{border-top-color:var(--cream-line)}
+.tiers li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:baseline;padding:2px 0;font-size:15px;line-height:1.4;color:var(--muted)}
+.tiers b{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.deal.rv.in .tiers li{animation:up .5s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*70ms + .55s) backwards}
+.deal.rv.in .tiers li:nth-child(2){animation-delay:calc(var(--i,0)*70ms + .63s)}
 .deal.rv.in .sum-n b{animation:sum-line .7s cubic-bezier(.65,0,.35,1) calc(var(--i,0)*70ms + .45s) backwards}
-.deal.rv.in .rewards li{animation:up .5s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*70ms + .25s) backwards}
-.deal.rv.in .rewards li:nth-child(2){animation-delay:calc(var(--i,0)*70ms + .32s)}
-.deal.rv.in .rewards li:nth-child(3){animation-delay:calc(var(--i,0)*70ms + .39s)}
-.deal.rv.in .rewards li:nth-child(4){animation-delay:calc(var(--i,0)*70ms + .46s)}
-.deal.rv.in .rewards li:nth-child(5){animation-delay:calc(var(--i,0)*70ms + .53s)}
+.deal.rv.in .rewards li{animation:up .5s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*70ms + .7s) backwards}
+.deal.rv.in .rewards li:nth-child(2){animation-delay:calc(var(--i,0)*70ms + .77s)}
+.deal.rv.in .rewards li:nth-child(3){animation-delay:calc(var(--i,0)*70ms + .84s)}
 @keyframes sum-line{from{background-size:0 .15em}}
 .deal-h{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
 .deal-h .lg{align-self:center;width:34px;height:34px;border-radius:9px;background:#000;object-fit:contain;padding:5px}
@@ -194,6 +198,11 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .rewards a{font-size:15px;color:var(--muted);text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:4px;transition:color .15s}
 .rewards a:hover{color:var(--ink)}
 .deal .btn{width:100%}
+.bonus .sec-t{margin-bottom:24px}
+.deal .rewards{margin-bottom:16px}
+.deal .rewards li{padding:9px 0}
+.deal .rewards strong{font-size:17px}
+.deal .val{font-size:22px}
 
 .more{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:72px}
 .more .card{flex-direction:row;gap:22px;align-items:stretch;transition:transform .2s,border-color .2s}
@@ -608,7 +617,8 @@ details.closing > summary::after{transform:none}
 }
 @media (max-width:720px){
   .deal{padding:24px 20px;border-radius:24px}
-  .sum{padding:16px 18px 18px}
+  .sum{padding:14px 16px}
+  .tiers li{grid-template-columns:40px minmax(0,1fr);font-size:14.5px}
   .val{font-size:22px}
   .rewards strong{font-size:17px}
 }
