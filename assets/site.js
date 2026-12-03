@@ -1,5 +1,5 @@
 /* Spoločné pre všetky stránky: prepínač témy, animácie, odpočet, kód, živé čísla z Discordu,
- * živá tabuľa na úvodnej stránke a prehrávač Kicku. Mená hráčov vždy cez textContent. */
+ * živá tabuľa na úvodnej stránke a videá z YouTube. Mená hráčov vždy cez textContent. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;
@@ -318,61 +318,64 @@
   }
   if (rows) { loadRace(); setInterval(loadRace, 5 * 60 * 1000); }
 
-  /* ---------- Kick: vysiela práve teraz? (api/kick.json je na Verceli presmerované na Kick) ---------- */
-  function loadKick() {
-    fetch('api/kick.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
-      if (!c) { return; }
-      var ls = c.livestream, live = !!ls;
-      $$('.kick-poster,.who').forEach(function (n) { n.classList.toggle('on', live); });
-      $$('[data-kick-state]').forEach(function (n) {
-        n.hidden = false;
-        n.textContent = live ? 'Naživo, ' + sk.format(num(ls.viewer_count != null ? ls.viewer_count : ls.viewers)) + ' divákov' : 'Teraz offline';
-      });
-      if (live) {
-        if (ls.session_title) { setText('[data-kick-title]', ls.session_title); }
-        setText('[data-kick-sub]', 'Práve vysielam. Pusti si stream priamo tu.');
-        setText('[data-who]', 'Práve streamujem na Kicku');
-      }
-    }).catch(function () { /* bez stavu, tlačidlo funguje ďalej */ });
-  }
-  if ($('[data-kick-state]')) { loadKick(); setInterval(loadKick, 2 * 60 * 1000); }
-
-  /* ---------- YouTube: tri najnovšie videá z RSS kanála (api/yt.xml) ---------- */
-  var yt = $('#yt');
+  /* ---------- YouTube: najnovšie video kanála je veľký plagát (prehrá sa priamo v stránke), ďalšie tri sú v zozname.
+     Zdroj je RSS kanála (api/yt.xml); keď sa nenačíta, plagát ostane odkazom na kanál. ---------- */
+  var yt = $('#yt'), ytPlay = $('[data-yt-play]');
   function agoDays(iso) {
     var days = Math.floor((Date.now() - Date.parse(iso)) / 86400000);
     return isNaN(days) ? '' : days < 1 ? 'dnes' : days === 1 ? 'včera' : 'pred ' + days + ' dňami';
   }
-  if (yt) {
-    fetch('api/yt.xml').then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); }).then(function (xml) {
-      var entries = $$('entry', new DOMParser().parseFromString(xml, 'text/xml')).slice(0, 3);
-      if (!entries.length) { throw new Error('empty feed'); }
-      yt.textContent = '';
-      entries.forEach(function (e) {
-        var id = (e.getElementsByTagName('yt:videoId')[0] || {}).textContent || '';
-        if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) { return; }
-        var a = el('a'); a.href = 'https://www.youtube.com/watch?v=' + id; a.target = '_blank'; a.rel = 'noopener';
-        var img = el('img'); img.src = 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg'; img.alt = ''; img.loading = 'lazy';
-        var txt = el('span');
-        txt.appendChild(el('b', '', (e.getElementsByTagName('title')[0] || {}).textContent || 'Video'));
-        txt.appendChild(el('small', '', agoDays((e.getElementsByTagName('published')[0] || {}).textContent)));
-        a.appendChild(img); a.appendChild(txt);
-        var li = el('li'); li.appendChild(a); yt.appendChild(li);
-      });
-    }).catch(function () { yt.hidden = true; });
-  }
-
-  /* ---------- Kick: prehrávač sa načíta až po kliknutí ---------- */
-  $$('[data-kick]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var frame = btn.closest('.frame');
-      var f = d.createElement('iframe');
-      f.src = 'https://player.kick.com/gambaziamw?autoplay=true';
-      f.title = 'ZIAMW na Kicku';
-      f.allow = 'autoplay; fullscreen';
+  function ytField(e, tag) { return (e.getElementsByTagName(tag)[0] || {}).textContent || ''; }
+  function ytFeature(v) {
+    var poster = ytPlay.closest('.yt-poster'), bg = $('[data-yt-bg]'), state = $('[data-yt-state]'), open = $('[data-yt-open]');
+    var url = 'https://www.youtube.com/watch?v=' + v.id, label = $('span', ytPlay);
+    setText('[data-yt-title]', v.title);
+    setText('[data-yt-sub]', 'Pusti si ho priamo tu, nemusíš odchádzať zo stránky.');
+    if (state) { state.textContent = 'Najnovšie na kanáli' + (v.ago ? ', ' + v.ago : ''); state.hidden = false; }
+    if (label) { label.textContent = 'Prehrať tu'; }
+    ytPlay.href = url;
+    if (open) { open.href = url; open.hidden = false; }
+    if (bg) {
+      /* veľký náhľad nemá každé video; namiesto neho príde sivá zástupka 120 px, vtedy sa vezme menší */
+      bg.onload = function () {
+        if (bg.naturalWidth > 120) { bg.hidden = false; poster.classList.add('has-bg'); return; }
+        if (bg.src.indexOf('maxresdefault') > -1) { bg.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; }
+      };
+      bg.onerror = function () { if (bg.src.indexOf('maxresdefault') > -1) { bg.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; } };
+      bg.src = 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg';
+    }
+    ytPlay.addEventListener('click', function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) { return; }
+      ev.preventDefault();
+      var frame = ytPlay.closest('.frame'), f = d.createElement('iframe');
+      f.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0';
+      f.title = v.title;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
       f.allowFullscreen = true;
       frame.textContent = '';
       frame.appendChild(f);
     });
-  });
+  }
+  if (yt || ytPlay) {
+    fetch('api/yt.xml').then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); }).then(function (xml) {
+      var vids = $$('entry', new DOMParser().parseFromString(xml, 'text/xml')).map(function (e) {
+        return { id: ytField(e, 'yt:videoId'), title: ytField(e, 'title') || 'Video', ago: agoDays(ytField(e, 'published')) };
+      }).filter(function (v) { return /^[A-Za-z0-9_-]{6,20}$/.test(v.id); });
+      if (!vids.length) { throw new Error('empty feed'); }
+      if (ytPlay) { ytFeature(vids.shift()); }
+      if (!yt) { return; }
+      if (!vids.length) { yt.hidden = true; return; }
+      yt.textContent = '';
+      vids.slice(0, 3).forEach(function (v) {
+        var a = el('a'); a.href = 'https://www.youtube.com/watch?v=' + v.id; a.target = '_blank'; a.rel = 'noopener';
+        var img = el('img'); img.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg'; img.alt = ''; img.loading = 'lazy';
+        var txt = el('span');
+        txt.appendChild(el('b', '', v.title));
+        txt.appendChild(el('small', '', v.ago));
+        a.appendChild(img); a.appendChild(txt);
+        var li = el('li'); li.appendChild(a); yt.appendChild(li);
+      });
+    }).catch(function () { if (yt) { yt.hidden = true; } });
+  }
 })();
