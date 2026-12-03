@@ -95,12 +95,21 @@ html[data-theme="light"] .knob .i-moon{opacity:0;transform:rotate(90deg)}
 .hero h1{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.15;margin-top:22px}
 .amount{position:relative;display:block;width:fit-content;font-size:clamp(68px,10.5vw,124px);font-weight:900;letter-spacing:-.045em;line-height:1;margin:6px 0 10px}
 .amount span{position:relative;z-index:1}
+/* suma: znak dolára je menší a zdvihnutý; číslice sa pri načítaní dotočia ako valce automatu (skladá skript) */
+.amount [data-count]{display:inline-block;white-space:nowrap}
+.amount .cur{display:inline-block;font-size:.52em;font-weight:800;letter-spacing:0;margin-right:.07em;transform:translateY(-.66em)}
+.amount .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rl{display:inline-block;clip-path:inset(-.05em -.3em)}
+.rl-v{visibility:hidden}
+.rl i{position:absolute;left:-.5em;right:-.5em;top:0;font-style:normal;text-align:center;white-space:pre;transform:translateY(calc((var(--rows) - 1)*-1em))}
+.amount.spin .marker path{animation-delay:1.5s}
+.amount.spin .marker path + path{animation-delay:2s}
 .marker{position:absolute;left:-8px;bottom:-8px;width:calc(100% + 16px);height:38%}
 .marker path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s .45s cubic-bezier(.6,0,.2,1) forwards}
 .marker path + path{animation-delay:.95s;animation-duration:.6s}
 @keyframes draw{to{stroke-dashoffset:0}}
 .hero h1 .sm{display:block;font-size:clamp(22px,2.6vw,30px)}
-.lead{color:var(--muted);margin:18px 0 24px;max-width:460px}
+.lead{color:var(--muted);margin:18px 0 24px;max-width:480px;text-wrap:pretty}
 .play{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;max-width:480px;padding:12px 22px 12px 12px;border-radius:18px;background:var(--sun);color:var(--sun-ink);box-shadow:0 5px 0 var(--sun-d);font-weight:700;transition:transform .12s,box-shadow .12s}
 .play::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 5.5s 1.8s infinite}
 @keyframes sheen{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}

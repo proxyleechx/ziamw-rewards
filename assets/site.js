@@ -232,16 +232,38 @@
   setText('[data-race-name]', ADJ[new Date().getUTCMonth()] + ' preteky');
   if ($('[data-countdown]')) { tick(); setInterval(tick, 1000); }
 
-  /* ---------- veľká suma sa pri načítaní dopočíta ---------- */
+  /* ---------- veľká suma: číslice sa pri načítaní dotočia ako valce automatu, zľava doprava ---------- */
   $$('[data-count]').forEach(function (n) {
-    var target = num(n.textContent.replace(/[^\d]/g, ''));
-    if (calm || !target) { return; }
-    var t0 = performance.now(), dur = 1300;
-    (function step(t) {
-      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-      n.textContent = m0.format(Math.round(target * e / 100) * 100);
-      if (p < 1) { requestAnimationFrame(step); } else { n.textContent = m0.format(target); }
-    })(t0);
+    var text = n.textContent.trim(), box = n.closest('.amount');
+    if (calm || !n.animate || !/\d/.test(text)) { return; }
+    var reel = el('span', 'reel'), k = 0, end = 0;
+    reel.setAttribute('aria-hidden', 'true');
+    text.split('').forEach(function (c) {
+      if (!/\d/.test(c)) { reel.appendChild(el('span', c === '$' ? 'cur' : '', c)); return; }
+      var col = el('span', 'rl'), strip = el('i'), rows = 12 + k * 5, seq = [], i;
+      for (i = rows - 1; i >= 0; i--) { seq.push(((Number(c) - i) % 10 + 10) % 10); }
+      strip.textContent = seq.join('\n');
+      strip.style.setProperty('--rows', rows);
+      col.appendChild(el('span', 'rl-v', c)); /* neviditeľná číslica drží šírku a účiarie stĺpca */
+      col.appendChild(strip);
+      reel.appendChild(col);
+      var dur = 950 + k * 200;
+      /* počas točenia je číslica žltá a rozmazaná, po dosadnutí sa vráti do farby textu */
+      strip.animate([
+        { transform: 'translateY(0)', color: '#ffc21a', filter: 'blur(3px)' },
+        { color: '#ffc21a', filter: 'blur(1.5px)', offset: 0.7 },
+        { transform: 'translateY(' + (1 - rows) + 'em)', color: getComputedStyle(n).color, filter: 'blur(0)' }
+      ], { duration: dur, delay: 180, easing: 'cubic-bezier(.18,.9,.25,1.05)', fill: 'backwards' });
+      end = 180 + dur;
+      k += 1;
+    });
+    n.textContent = '';
+    n.appendChild(el('span', 'vh', text));
+    n.appendChild(reel);
+    if (box) { box.classList.add('spin'); }
+    /* keď dosadne posledná číslica, celá suma jemne poskočí */
+    n.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.045)', offset: 0.4 }, { transform: 'scale(1)' }],
+      { duration: 420, delay: end - 80, easing: 'cubic-bezier(.3,1.4,.5,1)' });
   });
 
   /* ---------- Discord: živý počet členov a online (verejné API pozvánky) ---------- */
