@@ -66,8 +66,6 @@ nav{display:flex;align-items:center;gap:8px 20px;padding-top:12px;padding-bottom
 .links a:hover,.links a[aria-current]{color:var(--ink)}
 .links a:hover::after,.links a[aria-current]::after{transform:scaleX(1)}
 .nav-r{margin-left:auto;display:flex;align-items:center;gap:8px}
-.lang{display:grid;place-items:center;height:40px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s}
-.lang:hover{border-color:var(--sun);color:var(--ink)}
 /* prepínač témy: gulička prejde zľava (tmavý) doprava (svetlý) */
 .switch{position:relative;flex:none;width:62px;height:34px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--track);cursor:pointer;transition:border-color .2s}
 .switch:hover{border-color:var(--soft)}
@@ -628,7 +626,6 @@ details.closing > summary::after{transform:none}
 @media (max-width:720px){
   .wrap{padding-left:18px;padding-right:18px}
   .topbar > span:first-child,.topbar .sep{display:none}
-  .lang{display:none}
   .logo .r{display:none}
   .grid2,.grid3,.faq{grid-template-columns:1fr}
   .tl{--step:0s;gap:0}
