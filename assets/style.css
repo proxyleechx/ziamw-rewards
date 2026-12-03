@@ -176,10 +176,11 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 /* z čoho sa suma skladá: stupne bonusu priamo v súhrne */
 .tiers{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid var(--line)}
 .deal-r .tiers{border-top-color:var(--cream-line)}
-.tiers li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:baseline;padding:2px 0;font-size:15px;line-height:1.4;color:var(--muted)}
+.tiers li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:baseline;padding:2px 0;font-size:15px;line-height:1.4;color:var(--muted)}
 .tiers b{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
 .deal.rv.in .tiers li{animation:up .5s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*70ms + .55s) backwards}
 .deal.rv.in .tiers li:nth-child(2){animation-delay:calc(var(--i,0)*70ms + .63s)}
+.deal.rv.in .tiers li:nth-child(3){animation-delay:calc(var(--i,0)*70ms + .71s)}
 .deal.rv.in .sum-n b{animation:sum-line .7s cubic-bezier(.65,0,.35,1) calc(var(--i,0)*70ms + .45s) backwards}
 .deal.rv.in .rewards li{animation:up .5s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*70ms + .7s) backwards}
 .deal.rv.in .rewards li:nth-child(2){animation-delay:calc(var(--i,0)*70ms + .77s)}
@@ -244,6 +245,7 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .tl .step{--t:calc(var(--s,0)*var(--step));min-width:0}
 .rail{display:flex;align-items:center;margin:0 calc(var(--g)*-1) 12px 0}
 .tl .step:last-child .rail{margin-right:0}
+.tl .step:last-child .rail span{margin-right:0}
 .rail i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font-size:15px;font-weight:800;position:relative;z-index:1}
 .rail span{flex:1;height:4px;margin:0 -3px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
 .rail span::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--sun);transform-origin:0 0}
@@ -564,6 +566,7 @@ details.closing > summary::after{transform:none}
   .tl .step > :not(.rail){grid-column:2}
   .rail{grid-column:1;grid-row:1 / span 3;flex-direction:column;margin:0 0 -34px}
   .tl .step:last-child .rail{margin-bottom:0}
+  .tl .step:last-child .rail span{margin-bottom:0}
   .rail span{width:4px;height:auto;margin:-3px 0}
   .tl .step.run .rail span::after{animation-name:tl-line-y}
   .faq{gap:0}
@@ -618,7 +621,7 @@ details.closing > summary::after{transform:none}
 @media (max-width:720px){
   .deal{padding:24px 20px;border-radius:24px}
   .sum{padding:14px 16px}
-  .tiers li{grid-template-columns:40px minmax(0,1fr);font-size:14.5px}
+  .tiers li{grid-template-columns:58px minmax(0,1fr);font-size:14.5px}
   .val{font-size:22px}
   .rewards strong{font-size:17px}
 }
