@@ -318,43 +318,63 @@
   }
   if (rows) { loadRace(); setInterval(loadRace, 5 * 60 * 1000); }
 
-  /* ---------- YouTube: najnovšie video kanála je veľký plagát (prehrá sa priamo v stránke), ďalšie tri sú v zozname.
+  /* ---------- YouTube: najnovšie video kanála je veľký plagát, ďalšie tri sú v zozname.
+     Po kliknutí na plagát vyskočí okno, že odchádzaš na YouTube (náhľad, Zrušiť, Odísť).
      Zdroj je RSS kanála (api/yt.xml); keď sa nenačíta, plagát ostane odkazom na kanál. ---------- */
   var yt = $('#yt'), ytPlay = $('[data-yt-play]');
+  var YT_ICO = '<svg class="ico br" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-youtube"/></svg>';
   function agoDays(iso) {
     var days = Math.floor((Date.now() - Date.parse(iso)) / 86400000);
     return isNaN(days) ? '' : days < 1 ? 'dnes' : days === 1 ? 'včera' : 'pred ' + days + ' dňami';
   }
   function ytField(e, tag) { return (e.getElementsByTagName(tag)[0] || {}).textContent || ''; }
+  function ytLeave(v, url, thumb) {
+    var dlg = el('dialog', 'leave'), pic = el('div', 'leave-img'), img = el('img'), head = el('b', 'leave-t', 'Odchádzaš na YouTube');
+    var row = el('div', 'leave-row'), no = el('button', 'btn leave-no', 'Zrušiť'), go = el('a', 'btn btn-yt');
+    var shut = function () { if (dlg.open) { dlg.close(); } };
+    head.id = 'leave-t';
+    dlg.setAttribute('aria-labelledby', 'leave-t');
+    img.src = thumb; img.alt = '';
+    pic.appendChild(img);
+    no.type = 'button';
+    go.href = url; go.target = '_blank'; go.rel = 'noopener';
+    go.innerHTML = YT_ICO;
+    go.appendChild(el('span', '', 'Odísť na YouTube'));
+    row.appendChild(no); row.appendChild(go);
+    dlg.appendChild(pic); dlg.appendChild(head);
+    dlg.appendChild(el('p', 'leave-v', v.title));
+    dlg.appendChild(el('p', 'leave-n', 'Video sa otvorí v novej karte.'));
+    dlg.appendChild(row);
+    no.addEventListener('click', shut);
+    go.addEventListener('click', shut);
+    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) { shut(); } }); /* klik mimo okna */
+    dlg.addEventListener('close', function () { dlg.remove(); ytPlay.focus(); });
+    d.body.appendChild(dlg);
+    dlg.showModal();
+    go.focus();
+  }
   function ytFeature(v) {
-    var poster = ytPlay.closest('.yt-poster'), bg = $('[data-yt-bg]'), state = $('[data-yt-state]'), open = $('[data-yt-open]');
-    var url = 'https://www.youtube.com/watch?v=' + v.id, label = $('span', ytPlay);
+    var poster = ytPlay.closest('.yt-poster'), bg = $('[data-yt-bg]'), state = $('[data-yt-state]');
+    var url = 'https://www.youtube.com/watch?v=' + v.id, small = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg', label = $('span', ytPlay);
     setText('[data-yt-title]', v.title);
-    setText('[data-yt-sub]', 'Pusti si ho priamo tu, nemusíš odchádzať zo stránky.');
+    $$('[data-yt-sub]').forEach(function (n) { n.hidden = true; });
     if (state) { state.textContent = 'Najnovšie na kanáli' + (v.ago ? ', ' + v.ago : ''); state.hidden = false; }
-    if (label) { label.textContent = 'Prehrať tu'; }
+    if (label) { label.textContent = 'Pozrieť video'; }
     ytPlay.href = url;
-    if (open) { open.href = url; open.hidden = false; }
     if (bg) {
       /* veľký náhľad nemá každé video; namiesto neho príde sivá zástupka 120 px, vtedy sa vezme menší */
       bg.onload = function () {
         if (bg.naturalWidth > 120) { bg.hidden = false; poster.classList.add('has-bg'); return; }
-        if (bg.src.indexOf('maxresdefault') > -1) { bg.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; }
+        if (bg.src !== small) { bg.src = small; }
       };
-      bg.onerror = function () { if (bg.src.indexOf('maxresdefault') > -1) { bg.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; } };
+      bg.onerror = function () { if (bg.src !== small) { bg.src = small; } };
       bg.src = 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg';
     }
     ytPlay.addEventListener('click', function (ev) {
-      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) { return; }
+      /* bez podpory <dialog> alebo pri otváraní do novej karty ostáva obyčajný odkaz */
+      if (!window.HTMLDialogElement || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) { return; }
       ev.preventDefault();
-      var frame = ytPlay.closest('.frame'), f = d.createElement('iframe');
-      f.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0';
-      f.title = v.title;
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.allowFullscreen = true;
-      frame.textContent = '';
-      frame.appendChild(f);
+      ytLeave(v, url, bg && poster.classList.contains('has-bg') ? bg.src : small);
     });
   }
   if (yt || ytPlay) {
