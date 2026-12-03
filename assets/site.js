@@ -15,6 +15,29 @@
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
+  /* ---------- obnovenie stránky (F5): prehliadač by sa vrátil na miesto, kde stránka bola, alebo na kotvu z adresy,
+     a pri plynulom posúvaní by tam počas úvodnej animácie „odišiel". Po obnovení sa preto začína hore.
+     Návrat na staré miesto vypína už skript v hlavičke; tu sa zahodí kotva a stránka sa podrží hore. ---------- */
+  (function () {
+    var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (!nav || nav.type !== 'reload') { return; }
+    var moved = false, top = function () { if (!moved) { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } };
+    /* kotva na časť stránky (#live, #bonus…) sa z adresy odstráni; iné značky (#kingcase na leaderboarde) ostávajú */
+    try {
+      if (location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1)))) {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+    } catch (e) { /* neplatná kotva alebo staršie prehliadače */ }
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+      window.addEventListener(t, function () { moved = true; }, { once: true, passive: true });
+    });
+    top();
+    /* prehliadač posúva aj tesne po načítaní; kým návštevník sám neposunul stránku, ostáva hore */
+    window.addEventListener('load', function () { top(); setTimeout(top, 120); setTimeout(top, 500); });
+    /* pri odchode sa návrat na miesto zapne späť, aby fungoval pri tlačidle Späť */
+    window.addEventListener('pagehide', function () { try { history.scrollRestoration = 'auto'; } catch (e) { /* nič */ } });
+  })();
+
   /* ---------- téma (tmavá je predvolená, voľba sa pamätá) ---------- */
   var themeBtn = $('#theme'), replay = []; /* replay: animácie, ktoré sa po prepnutí témy prehrajú znova */
   function setTheme(t) {
@@ -383,8 +406,9 @@
   if (yt || ytPlay) {
     fetch('api/yt.xml').then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); }).then(function (xml) {
       var vids = $$('entry', new DOMParser().parseFromString(xml, 'text/xml')).map(function (e) {
-        return { id: ytField(e, 'yt:videoId'), title: ytField(e, 'title') || 'Video', ago: agoDays(ytField(e, 'published')) };
-      }).filter(function (v) { return /^[A-Za-z0-9_-]{6,20}$/.test(v.id); });
+        var link = e.querySelector('link[rel="alternate"]');
+        return { id: ytField(e, 'yt:videoId'), title: ytField(e, 'title') || 'Video', ago: agoDays(ytField(e, 'published')), short: !!link && /\/shorts\//.test(link.getAttribute('href') || '') };
+      }).filter(function (v) { return !v.short && /^[A-Za-z0-9_-]{6,20}$/.test(v.id); }); /* Shorts sa vynechávajú, kanál ich v RSS značí odkazom /shorts/ */
       if (!vids.length) { throw new Error('empty feed'); }
       if (ytPlay) { ytFeature(vids.shift()); }
       if (!yt) { return; }
