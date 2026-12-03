@@ -203,11 +203,14 @@
 
   /* ---------- kopírovanie kódu ---------- */
   $$('[data-copy]').forEach(function (btn) {
-    var label = btn.textContent;
+    var label = btn.textContent, timer = 0;
     btn.addEventListener('click', function () {
+      /* šírka tlačidla sa počas hlášky nemení, aby text vedľa neskočil na ďalší riadok */
       var done = function (text, ok) {
-        btn.textContent = text; btn.classList.toggle('ok', ok);
-        setTimeout(function () { btn.textContent = label; btn.classList.remove('ok'); }, 1600);
+        clearTimeout(timer);
+        if (!btn.style.width) { btn.style.width = btn.getBoundingClientRect().width + 'px'; }
+        btn.textContent = text; btn.classList.add('busy'); btn.classList.toggle('ok', ok);
+        timer = setTimeout(function () { btn.textContent = label; btn.classList.remove('ok', 'busy'); btn.style.width = ''; }, 1600);
       };
       if (!navigator.clipboard) { done('Stlač Ctrl+C', false); return; }
       navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () { done('Skopírované', true); }, function () { done('Stlač Ctrl+C', false); });
