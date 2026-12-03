@@ -319,7 +319,7 @@
   if (rows) { loadRace(); setInterval(loadRace, 5 * 60 * 1000); }
 
   /* ---------- YouTube: najnovšie video kanála je veľký plagát, ďalšie tri sú v zozname.
-     Po kliknutí na plagát vyskočí okno, že odchádzaš na YouTube (náhľad, Zrušiť, Odísť).
+     Po kliknutí na plagát aj na video v zozname vyskočí okno, že odchádzaš na YouTube (náhľad, Zrušiť, Odísť).
      Zdroj je RSS kanála (api/yt.xml); keď sa nenačíta, plagát ostane odkazom na kanál. ---------- */
   var yt = $('#yt'), ytPlay = $('[data-yt-play]');
   var YT_ICO = '<svg class="ico br" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-youtube"/></svg>';
@@ -328,7 +328,7 @@
     return isNaN(days) ? '' : days < 1 ? 'dnes' : days === 1 ? 'včera' : 'pred ' + days + ' dňami';
   }
   function ytField(e, tag) { return (e.getElementsByTagName(tag)[0] || {}).textContent || ''; }
-  function ytLeave(v, url, thumb) {
+  function ytLeave(v, url, thumb, from) {
     var dlg = el('dialog', 'leave'), pic = el('div', 'leave-img'), img = el('img'), head = el('b', 'leave-t', 'Odchádzaš na YouTube');
     var row = el('div', 'leave-row'), no = el('button', 'btn leave-no', 'Zrušiť'), go = el('a', 'btn btn-yt');
     var shut = function () { if (dlg.open) { dlg.close(); } };
@@ -348,10 +348,18 @@
     no.addEventListener('click', shut);
     go.addEventListener('click', shut);
     dlg.addEventListener('click', function (ev) { if (ev.target === dlg) { shut(); } }); /* klik mimo okna */
-    dlg.addEventListener('close', function () { dlg.remove(); ytPlay.focus(); });
+    dlg.addEventListener('close', function () { dlg.remove(); if (from) { from.focus(); } });
     d.body.appendChild(dlg);
     dlg.showModal();
     go.focus();
+  }
+  /* bez podpory <dialog> alebo pri otváraní do novej karty ostáva obyčajný odkaz */
+  function ytAsk(link, v, url, thumb) {
+    link.addEventListener('click', function (ev) {
+      if (!window.HTMLDialogElement || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) { return; }
+      ev.preventDefault();
+      ytLeave(v, url, thumb(), link);
+    });
   }
   function ytFeature(v) {
     var poster = ytPlay.closest('.yt-poster'), bg = $('[data-yt-bg]'), state = $('[data-yt-state]');
@@ -370,12 +378,7 @@
       bg.onerror = function () { if (bg.src !== small) { bg.src = small; } };
       bg.src = 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg';
     }
-    ytPlay.addEventListener('click', function (ev) {
-      /* bez podpory <dialog> alebo pri otváraní do novej karty ostáva obyčajný odkaz */
-      if (!window.HTMLDialogElement || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) { return; }
-      ev.preventDefault();
-      ytLeave(v, url, bg && poster.classList.contains('has-bg') ? bg.src : small);
-    });
+    ytAsk(ytPlay, v, url, function () { return bg && poster.classList.contains('has-bg') ? bg.src : small; });
   }
   if (yt || ytPlay) {
     fetch('api/yt.xml').then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); }).then(function (xml) {
@@ -394,6 +397,7 @@
         txt.appendChild(el('b', '', v.title));
         txt.appendChild(el('small', '', v.ago));
         a.appendChild(img); a.appendChild(txt);
+        ytAsk(a, v, a.href, function () { return 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; });
         var li = el('li'); li.appendChild(a); yt.appendChild(li);
       });
     }).catch(function () { if (yt) { yt.hidden = true; } });
