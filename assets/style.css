@@ -221,8 +221,8 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .tl .step{--t:calc(var(--s,0)*var(--step));min-width:0}
 .rail{display:flex;align-items:center;margin:0 calc(var(--g)*-1) 12px 0}
 .tl .step:last-child .rail{margin-right:0}
-.rail i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font-size:15px;font-weight:800}
-.rail span{flex:1;height:4px;margin:0 8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.rail i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font-size:15px;font-weight:800;position:relative;z-index:1}
+.rail span{flex:1;height:4px;margin:0 -3px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
 .rail span::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--sun);transform-origin:0 0}
 .tl .pic .dr{stroke-dasharray:1}
 .tl .pic :is(.pp,.gr){transform-box:fill-box;transform-origin:50% 50%}
@@ -541,7 +541,7 @@ details.closing > summary::after{transform:none}
   .tl .step > :not(.rail){grid-column:2}
   .rail{grid-column:1;grid-row:1 / span 3;flex-direction:column;margin:0 0 -34px}
   .tl .step:last-child .rail{margin-bottom:0}
-  .rail span{width:4px;height:auto;margin:8px 0}
+  .rail span{width:4px;height:auto;margin:-3px 0}
   .tl .step.run .rail span::after{animation-name:tl-line-y}
   .faq{gap:0}
   .dc{grid-template-columns:1fr;padding:28px}
