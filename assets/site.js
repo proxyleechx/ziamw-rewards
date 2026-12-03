@@ -1,8 +1,9 @@
-/* Spoločné pre všetky stránky: prepínač témy, animácie, odpočet, kód, živé čísla z Discordu,
- * živá tabuľa na úvodnej stránke a prehrávač Kicku. Mená hráčov vždy cez textContent. */
+/* Spoločné pre všetky stránky: téma, menu, kód, odpočet, živé čísla z Discordu,
+ * živá tabuľa na úvodnej stránke, Kick a YouTube. Mená hráčov vždy cez textContent. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;
+  var ROOT = root.getAttribute('data-root') || '';
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var m0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   var sk = new Intl.NumberFormat('sk-SK');
@@ -15,53 +16,66 @@
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
-  /* ---------- téma (tmavá je predvolená, voľba sa pamätá) ---------- */
-  var themeBtn = $('#theme');
+  /* ---------- téma: deň (žltý list) / noc (tmavá tabuľa), voľba sa pamätá ---------- */
+  var themeBtn = $('#theme'), themeMeta = $('meta[name="theme-color"]');
+  function paintMeta() { if (themeMeta) { themeMeta.content = root.dataset.theme === 'light' ? '#ffc21a' : '#100f0c'; } }
   function setTheme(t) {
     root.dataset.theme = t;
     try { localStorage.setItem('theme', t); } catch (e) { /* súkromný režim */ }
     if (themeBtn) { themeBtn.setAttribute('aria-checked', String(t === 'light')); }
+    paintMeta();
   }
+  paintMeta();
   if (themeBtn) {
     themeBtn.setAttribute('aria-checked', String(root.dataset.theme === 'light'));
     themeBtn.addEventListener('click', function () {
       var next = root.dataset.theme === 'light' ? 'dark' : 'light';
       if (!d.startViewTransition || calm) { setTheme(next); return; }
-      var r = themeBtn.getBoundingClientRect();
-      root.style.setProperty('--tx', (r.left + r.width / 2) + 'px');
-      root.style.setProperty('--ty', (r.top + r.height / 2) + 'px');
       d.startViewTransition(function () { setTheme(next); });
     });
   }
 
-  /* ---------- logo, ktoré sa nenačíta, sa skryje aj s rámčekom ---------- */
+  /* ---------- menu na mobile: zavrie sa po kliknutí na odkaz, mimo neho aj cez Esc ---------- */
+  var menu = $('.menu');
+  if (menu) {
+    $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
+    d.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) { menu.open = false; } });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+  }
+
+  /* ---------- logo, ktoré sa nenačíta, sa skryje ---------- */
   $$('img.lg,.blogo img').forEach(function (img) {
     var hide = function () { (img.closest('.blogo') || img).hidden = true; };
     if (img.complete && !img.naturalWidth) { hide(); } else { img.addEventListener('error', hide); }
   });
 
-  /* ---------- aktívna položka v menu ---------- */
-  var here = location.pathname.replace(/index\.html$/, '');
-  $$('.links a').forEach(function (a) {
-    if (a.getAttribute('href').indexOf('#') === -1 && a.pathname === here) { a.setAttribute('aria-current', 'page'); }
+  /* ---------- video návody: ukážu sa, až keď sa súbor naozaj načíta ---------- */
+  $$('[data-vids] video').forEach(function (v) {
+    var show = function () { v.closest('figure').hidden = false; v.closest('[data-vids]').hidden = false; };
+    if (v.readyState >= 1) { show(); } else { v.addEventListener('loadedmetadata', show); }
   });
 
-  /* ---------- otázky: plynulé otvorenie a zatvorenie v každom prehliadači ---------- */
-  $$('details').forEach(function (box) {
+  /* ---------- aktívna položka v menu ---------- */
+  var here = location.pathname.replace(/index\.html$/, '');
+  $$('.links a,.menu-list a').forEach(function (a) {
+    if (a.getAttribute('href').indexOf('#') === -1 && a.host === location.host && a.pathname === here) { a.setAttribute('aria-current', 'page'); }
+  });
+
+  /* ---------- otázky: plynulé otvorenie a zatvorenie ---------- */
+  $$('.qa details').forEach(function (box) {
     var head = $('summary', box), body = head && head.nextElementSibling, anim = null;
     if (!body || calm || !body.animate) { return; }
     head.addEventListener('click', function (e) {
       e.preventDefault();
-      // klik počas animácie ju preruší a otočí smer
       if (anim) { anim.onfinish = null; anim.cancel(); }
       var opening = !box.open || box.classList.contains('closing');
       box.open = true;
       box.classList.toggle('closing', !opening);
       var cs = getComputedStyle(body);
-      var shut = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 };
-      var full = { height: body.offsetHeight + 'px', paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1 };
+      var shut = { height: '0px', paddingBottom: '0px', opacity: 0 };
+      var full = { height: body.offsetHeight + 'px', paddingBottom: cs.paddingBottom, opacity: 1 };
       body.style.overflow = 'hidden';
-      anim = body.animate(opening ? [shut, full] : [full, shut], { duration: 340, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      anim = body.animate(opening ? [shut, full] : [full, shut], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
       anim.onfinish = function () {
         anim = null;
         body.style.overflow = '';
@@ -69,18 +83,6 @@
       };
     });
   });
-
-  /* ---------- objavenie pri skrolovaní ---------- */
-  if ('IntersectionObserver' in window && !calm) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.sec-t,.card,.step,.vgrid > div,.lv > *,.dc,.tiles li,.cmp-scroll,.risk,.vsteps li,.faq details').forEach(function (n) {
-      n.style.setProperty('--i', Math.min(Array.prototype.indexOf.call(n.parentNode.children, n), 5));
-      n.classList.add('rv');
-      io.observe(n);
-    });
-  }
 
   /* ---------- kopírovanie kódu ---------- */
   $$('[data-copy]').forEach(function (btn) {
@@ -95,7 +97,7 @@
     });
   });
 
-  /* ---------- odpočet do konca mesiaca (UTC, rovnako ako leaderboard) ---------- */
+  /* ---------- odpočet do konca mesiaca (UTC, rovnako ako leaderboard); zmenená číslica sa preklopí ---------- */
   var raceEnd = null;
   function tick() {
     var now = new Date();
@@ -103,24 +105,18 @@
     var left = Math.max(0, Math.floor((end - now) / 1000));
     var parts = { d: Math.floor(left / 86400), h: Math.floor((left % 86400) / 3600), m: Math.floor((left % 3600) / 60), s: left % 60 };
     $$('[data-countdown]').forEach(function (box) {
-      Object.keys(parts).forEach(function (k) { var n = $('[data-' + k + ']', box); if (n) { n.textContent = pad(parts[k]); } });
+      Object.keys(parts).forEach(function (k) {
+        var n = $('[data-' + k + ']', box), v = pad(parts[k]);
+        if (!n || n.textContent === v) { return; }
+        n.textContent = v;
+        if (!calm && box.dataset.ready) { n.classList.remove('flip'); void n.offsetWidth; n.classList.add('flip'); }
+      });
+      box.dataset.ready = '1';
     });
   }
   setText('[data-year]', new Date().getUTCFullYear());
   setText('[data-race-name]', ADJ[new Date().getUTCMonth()] + ' preteky');
   if ($('[data-countdown]')) { tick(); setInterval(tick, 1000); }
-
-  /* ---------- veľká suma sa pri načítaní dopočíta ---------- */
-  $$('[data-count]').forEach(function (n) {
-    var target = num(n.textContent.replace(/[^\d]/g, ''));
-    if (calm || !target) { return; }
-    var t0 = performance.now(), dur = 1300;
-    (function step(t) {
-      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-      n.textContent = m0.format(Math.round(target * e / 100) * 100);
-      if (p < 1) { requestAnimationFrame(step); } else { n.textContent = m0.format(target); }
-    })(t0);
-  });
 
   /* ---------- Discord: živý počet členov a online (verejné API pozvánky) ---------- */
   if ($('[data-members],[data-online]')) {
@@ -133,27 +129,32 @@
       }).catch(function () { /* ostanú čísla z HTML */ });
   }
 
-  /* ---------- živá tabuľa v hero: top 5 z Roobetu, pruh = wager oproti prvému ---------- */
+  /* ---------- živá tabuľa na úvode: top 5 z Roobetu, pruh = pretočené oproti prvému ---------- */
   var rows = $('#race-rows');
   var FALLBACK_PRIZES = [35000, 10000, 7000, 5000, 3000];
+  var drawn = '';
   function drawRace(data) {
     var b = data && data.boards && data.boards.roobet;
     var list = b && Array.isArray(b.rows) && b.rows.length ? b.rows : null;
     var prizes = b && Array.isArray(b.prizes) && b.prizes.length ? b.prizes : FALLBACK_PRIZES;
     var top = list ? num(list[0].wagered) : 0;
+    /* riadky sa rozbehnú len pri novom poradí, nie pri každej obnove po 5 minútach */
+    var sig = list ? list.slice(0, 5).map(function (r) { return r.user + ':' + Math.round(num(r.wagered)); }).join('|') : 'none';
+    var fresh = sig !== drawn;
+    drawn = sig;
     rows.textContent = '';
-    rows.classList.remove('go');
+    rows.classList.remove('run');
     for (var i = 0; i < 5; i++) {
       var r = list && list[i];
-      var li = el('li', 'rr' + (i === 0 ? ' first' : ''));
+      var li = el('li', 'row' + (i === 0 && r ? ' first' : '') + (r ? '' : ' vacant'));
       li.style.setProperty('--i', i);
       li.appendChild(el('span', 'rk', i + 1));
-      li.appendChild(el('span', 'nm', r ? r.user : 'Voľné miesto'));
+      var nm = el('span', 'nm'); nm.appendChild(el('span', '', r ? r.user : 'Voľné miesto')); li.appendChild(nm);
+      var wgc = el('span', 'wgc'), bar = el('span', 'bar'), fill = el('i');
+      wgc.appendChild(el('span', 'wg', r ? m0.format(num(r.wagered)) : ''));
+      fill.style.setProperty('--w', r && top ? Math.max(3, Math.round(num(r.wagered) / top * 100)) : 0);
+      bar.appendChild(fill); wgc.appendChild(bar); li.appendChild(wgc);
       li.appendChild(el('span', 'pz', m0.format(num(r && r.prize != null ? r.prize : prizes[i]))));
-      var bar = el('span', 'bar'), fill = el('i');
-      fill.style.setProperty('--w', r && top ? Math.max(4, Math.round(num(r.wagered) / top * 100)) : 0);
-      bar.appendChild(fill); li.appendChild(bar);
-      li.appendChild(el('span', 'wg', r ? m0.format(num(r.wagered)) : ''));
       rows.appendChild(li);
     }
     var paid = b ? num(b.paidPlaces) : 0;
@@ -164,11 +165,10 @@
     if (data && data.endsAt && !isNaN(Date.parse(data.endsAt))) { raceEnd = Date.parse(data.endsAt); }
     var mi = data && data.month ? Number(data.month.slice(5, 7)) - 1 : new Date().getUTCMonth();
     setText('[data-race-name]', ADJ[mi] + ' preteky');
-    // dva snímky, aby prehliadač stihol vykresliť nulovú šírku a pruhy sa rozbehli
-    requestAnimationFrame(function () { requestAnimationFrame(function () { rows.classList.add('go'); }); });
+    if (fresh && !calm) { requestAnimationFrame(function () { requestAnimationFrame(function () { rows.classList.add('run'); }); }); }
   }
   function loadRace() {
-    fetch('api/leaderboard.php', { cache: 'no-store' })
+    fetch(ROOT + 'api/leaderboard.php', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
       .then(drawRace, function () { drawRace(null); });
   }
@@ -176,7 +176,7 @@
 
   /* ---------- Kick: vysiela práve teraz? (api/kick.json je na Verceli presmerované na Kick) ---------- */
   function loadKick() {
-    fetch('api/kick.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+    fetch(ROOT + 'api/kick.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
       if (!c) { return; }
       var ls = c.livestream, live = !!ls;
       $$('.kick-poster,.who').forEach(function (n) { n.classList.toggle('on', live); });
@@ -200,7 +200,7 @@
     return isNaN(days) ? '' : days < 1 ? 'dnes' : days === 1 ? 'včera' : 'pred ' + days + ' dňami';
   }
   if (yt) {
-    fetch('api/yt.xml').then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); }).then(function (xml) {
+    fetch(ROOT + 'api/yt.xml').then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); }).then(function (xml) {
       var entries = $$('entry', new DOMParser().parseFromString(xml, 'text/xml')).slice(0, 3);
       if (!entries.length) { throw new Error('empty feed'); }
       yt.textContent = '';
@@ -208,7 +208,7 @@
         var id = (e.getElementsByTagName('yt:videoId')[0] || {}).textContent || '';
         if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) { return; }
         var a = el('a'); a.href = 'https://www.youtube.com/watch?v=' + id; a.target = '_blank'; a.rel = 'noopener';
-        var img = el('img'); img.src = 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg'; img.alt = ''; img.loading = 'lazy';
+        var img = el('img'); img.src = 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg'; img.alt = ''; img.loading = 'lazy'; img.width = 320; img.height = 180;
         var txt = el('span');
         txt.appendChild(el('b', '', (e.getElementsByTagName('title')[0] || {}).textContent || 'Video'));
         txt.appendChild(el('small', '', agoDays((e.getElementsByTagName('published')[0] || {}).textContent)));

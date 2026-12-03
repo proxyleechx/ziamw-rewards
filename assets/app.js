@@ -1,9 +1,11 @@
-/* Podstránky leaderboard + VIP transfer. Dáta: api/leaderboard.php (rovnaký JSON ako na pôvodnej stránke).
+/* Podstránky leaderboard + VIP transfer. Dáta: api/leaderboard.php (rovnaký JSON ako na úvodnej stránke).
  * Mená hráčov sa vždy zapisujú cez textContent. */
 (function () {
   'use strict';
-  var API = 'api/leaderboard.php';
+  var ROOT = document.documentElement.getAttribute('data-root') || '';
+  var API = ROOT + 'api/leaderboard.php';
   var VISIBLE = 10; // koľko miest je vidno pred "zobraziť všetkých"
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ADJ = ['Januárové', 'Februárové', 'Marcové', 'Aprílové', 'Májové', 'Júnové', 'Júlové', 'Augustové', 'Septembrové', 'Októbrové', 'Novembrové', 'Decembrové'];
   var MONTHS = ['Január', 'Február', 'Marec', 'Apríl', 'Máj', 'Jún', 'Júl', 'August', 'September', 'Október', 'November', 'December'];
   var BOARDS = {
@@ -16,7 +18,7 @@
       rules: ['Ráta sa každá stávka na KingCase pod kódom ZIAMW: otváranie boxov, battles aj upgrady.', 'Výhru berie top {n}. Suma je pri každom mieste v tabuľke.', 'Tabuľka sa obnovuje každých 30 minút. Každý mesiac sa začína odznova.', 'Výhry vyplácam vždy 1. deň nového mesiaca.']
     }
   };
-  var st = { data: null, failed: false, loading: true, past: null, board: 'roobet', period: 'current', open: false };
+  var st = { data: null, failed: false, loading: true, past: null, board: 'roobet', period: 'current', open: false, view: '' };
   var m2 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
   var m0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
@@ -48,26 +50,25 @@
     return mins < 1 ? 'práve teraz' : mins < 60 ? 'pred ' + mins + ' min' : 'pred ' + Math.round(mins / 60) + ' h';
   }
 
-  /* Jeden riadok tabuľky. Prvé tri miesta majú navyše pruh: pretočené oproti prvému (top). */
-  function rowEl(r, paid, top, moves) {
-    var n = r.rank, big = n <= 3;
-    var li = el('li', 'r' + (big ? ' top t' + n : '') + (n > paid ? ' unpaid' : '') + (n > VISIBLE ? ' extra' : '') + (r.vacant ? ' vacant' : ''));
-    li.appendChild(el('span', 'rank', n));
-    var user = el('span', 'user'); user.appendChild(el('span', '', r.user));
+  /* Jeden riadok tabule: miesto, hráč (+ posun), pretočené s pruhom oproti prvému miestu, výhra. */
+  function rowEl(r, paid, top, moves, i) {
+    var n = r.rank;
+    var li = el('li', 'row' + (n === 1 && !r.vacant ? ' first' : '') + (n > paid ? ' unpaid' : '') + (n > VISIBLE ? ' extra' : '') + (r.vacant ? ' vacant' : ''));
+    li.style.setProperty('--i', Math.min(i, 12));
+    li.appendChild(el('span', 'rk', n));
+    var nm = el('span', 'nm'); nm.appendChild(el('span', '', r.user));
     var mv = moves ? Math.round(num(r.move)) : 0;
     if (mv) {
       var m = el('span', 'mv ' + (mv > 0 ? 'up' : 'dn'), Math.abs(mv));
       m.title = 'O ' + Math.abs(mv) + (mv > 0 ? ' vyššie' : ' nižšie');
-      user.appendChild(m);
+      nm.appendChild(m);
     }
-    li.appendChild(user);
-    var wag = el('span', 'wag', (big ? 'Pretočené ' : '') + m2.format(num(r.wagered)));
-    if (big) {
-      var meter = el('span', 'meter'), bar = el('span', 'bar'), fill = el('i');
-      fill.style.setProperty('--w', top > 0 && !r.vacant ? Math.max(2, num(r.wagered) / top * 100) : 0);
-      bar.appendChild(fill); meter.appendChild(bar); meter.appendChild(wag); li.appendChild(meter);
-    } else { li.appendChild(wag); }
-    li.appendChild(el('span', 'prize', r.prize != null ? m0.format(num(r.prize)) : '–'));
+    li.appendChild(nm);
+    var wgc = el('span', 'wgc'), bar = el('span', 'bar'), fill = el('i');
+    wgc.appendChild(el('span', 'wg', r.vacant ? '' : m2.format(num(r.wagered))));
+    fill.style.setProperty('--w', top > 0 && !r.vacant ? Math.max(1.5, num(r.wagered) / top * 100) : 0);
+    bar.appendChild(fill); wgc.appendChild(bar); li.appendChild(wgc);
+    li.appendChild(el('span', 'pz', r.prize != null ? m0.format(num(r.prize)) : '–'));
     return li;
   }
 
@@ -106,38 +107,35 @@
     else { cutText = cut ? 'Na platené miesto teraz stačí pretočiť ' + m2.format(num(cut.wagered)) + '.' : (healthy ? 'Platené miesta sú ešte voľné. Stačí akákoľvek stávka.' : ''); }
     setText('[data-cut-text]', cutText || ' ');
 
-    /* pruhy a podčiarknutie sa rozbehnú len pri novom obsahu, nie pri každej obnove po 5 minútach */
+    /* riadky a pruhy sa rozbehnú len pri novom obsahu, nie pri každej obnove po 5 minútach */
     var view = id + st.period + (rows.length ? 1 : 0);
+    var fresh = view !== st.view && !calm;
     box.textContent = '';
-    box.className = 'lb' + (st.open ? ' open' : '') + (view !== st.view ? ' anim' : '');
+    box.className = 'rows lb' + (st.open ? ' open' : '');
     box.setAttribute('aria-busy', String(!!pending));
-    st.view = view;
 
     if (!rows.length) {
       more.hidden = true;
       if (pending) {
-        for (var i = 0; i < 6; i++) { var sk = el('li', 'r'); sk.setAttribute('aria-hidden', 'true'); sk.appendChild(el('span', 'sk')); box.appendChild(sk); }
+        for (var i = 0; i < 6; i++) { var sk = el('li', 'row sk'); sk.setAttribute('aria-hidden', 'true'); sk.appendChild(el('span', 'skel')); box.appendChild(sk); }
         return;
       }
+      st.view = view;
       box.appendChild(el('li', 'notice', past ? 'Výsledky za minulý mesiac zatiaľ nie sú.' : healthy ? 'Tento mesiac ešte nikto nestavil. Buď prvý.' : 'Leaderboard sa práve aktualizuje. Skús to o pár minút.'));
       if (!healthy || past) { return; }
-      /* prázdny mesiac: tabuľka ukáže, o čo sa hrá */
+      /* prázdny mesiac: tabuľa ukáže, o čo sa hrá */
       rows = prizes.slice(0, VISIBLE).map(function (p, n) { return { rank: n + 1, user: 'Voľné miesto', wagered: 0, prize: p, vacant: true }; });
     }
+    st.view = view;
     var top = rows.length ? num(rows[0].wagered) : 0, cutShown = false;
-    rows.forEach(function (r) {
-      var extra = r.rank > VISIBLE ? ' extra' : '';
-      if (r.rank === 4) {
-        var h = el('li', 'r lb-h'); h.setAttribute('aria-hidden', 'true');
-        ['#', 'Hráč', 'Pretočené', 'Výhra'].forEach(function (t) { h.appendChild(el('span', '', t)); });
-        box.appendChild(h);
-      }
-      if (r.rank > paid && !cutShown) { cutShown = true; box.appendChild(el('li', 'cutline' + extra, 'Tu končia platené miesta')); }
-      box.appendChild(rowEl(r, paid, top, !past));
+    rows.forEach(function (r, i) {
+      if (r.rank > paid && !cutShown) { cutShown = true; box.appendChild(el('li', 'cutline' + (r.rank > VISIBLE ? ' extra' : ''), 'Tu končia platené miesta')); }
+      box.appendChild(rowEl(r, paid, top, !past, i));
     });
     more.hidden = rows.length <= VISIBLE;
     more.textContent = st.open ? 'Zobraziť menej' : 'Zobraziť všetkých ' + rows.length + ' miest';
     more.setAttribute('aria-expanded', String(st.open));
+    if (fresh) { requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('run'); }); }); }
   }
 
   /* VIP kalkulačka: bonus z tlačidla + odmeny (rate) + výhra, akú by tento wager mal minulý mesiac v leaderboarde */
@@ -175,7 +173,6 @@
   }
 
   function start() {
-    setText('[data-year]', new Date().getUTCFullYear());
     if (location.hash === '#kingcase') { st.board = 'kingcase'; }
     $$('[data-board]').forEach(function (b) { b.addEventListener('click', function () { st.board = b.getAttribute('data-board'); st.open = false; renderBoard(); }); });
     $$('[data-period]').forEach(function (b) { b.addEventListener('click', function () { st.period = b.getAttribute('data-period'); st.open = false; if (st.period === 'last') { loadPast(); } renderBoard(); }); });
