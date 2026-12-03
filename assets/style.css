@@ -250,6 +250,43 @@ a:hover > .arrow, a:hover .arrow, .btn:hover .arrow { transform: translateX(.3em
 .steps .n { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; background: var(--blk); color: var(--blk-fg); font-weight: 900; font-stretch: 75%; font-size: 1.9rem; line-height: 1; align-self: center; }
 .steps h3 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-stretch: 80%; line-height: 1.1; color: var(--hi); }
 .steps p { color: var(--mut); font-weight: 500; max-width: 52ch; }
+/* ako začať ako trasa: tri zastávky na jednej linke, linka sa prejde od 1 po 3 */
+.tl { --g: clamp(1.25rem, 3vw, 2.5rem); --step: .9s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g); }
+.stop { --t: calc(var(--s, 0) * var(--step)); min-width: 0; }
+.pic { --h: clamp(9rem, 17vw, 12.5rem); display: grid; place-items: center; height: var(--h); background: var(--bg); border: 2px solid var(--line); overflow: hidden; }
+.pic svg { height: calc(var(--h) * .84); width: auto; max-width: 92%; overflow: visible; }
+.pic .dr { stroke-dasharray: 1; }
+.pic .pp, .pic .gr { transform-box: fill-box; transform-origin: 50% 50%; }
+.pic .gr { transform-origin: 50% 100%; }
+.rail { display: flex; align-items: center; margin: 1.1rem calc(var(--g) * -1) 1rem 0; }
+.stop:last-child .rail { margin-right: 0; }
+.rail .n { flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; background: var(--blk); color: var(--blk-fg); box-shadow: inset 0 0 0 2px var(--blk); font-weight: 900; font-stretch: 75%; font-size: 1.9rem; line-height: 1; }
+.rail i { flex: 1; height: 4px; background: var(--soft); position: relative; }
+.rail i::after { content: ""; position: absolute; inset: 0; background: var(--line); transform-origin: 0 0; }
+.tl h3 { font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-stretch: 80%; line-height: 1.1; color: var(--hi); }
+.tl p { color: var(--mut); font-weight: 500; margin-top: .45rem; max-width: 38ch; }
+/* čaká: zastávka ešte nie je na rade (len keď beží skript a pohyb nie je vypnutý) */
+.tl.wait .stop:not(.run) .n { background: transparent; color: var(--hi); }
+.tl.wait .stop:not(.run) .rail i::after { transform: scale(0); }
+.tl.wait .stop:not(.run) .dr { stroke-dashoffset: 1; }
+.tl.wait .stop:not(.run) :is(.pp, .gr, .fd) { opacity: 0; }
+.tl.wait .stop:not(.run) :is(h3, p) { opacity: .4; }
+/* na rade: číslo sa preklopí, kresba sa dokreslí, linka dobehne k ďalšej zastávke */
+.stop.run .n { animation: reach .45s var(--ease) var(--t) both; }
+.stop.run .rail i::after { animation: line-x .6s cubic-bezier(.65, 0, .35, 1) calc(var(--t) + .35s) both; }
+.stop.run .dr { animation: draw .7s var(--ease) calc(var(--t) + .1s + var(--d, 0s)) both; }
+.stop.run .fd { animation: fade .5s linear calc(var(--t) + .2s) both; }
+.stop.run .pp { animation: pop .45s var(--ease) calc(var(--t) + .4s + var(--d, 0s)) both; }
+.stop.run .gr { animation: rise .55s var(--ease) calc(var(--t) + .25s + var(--d, 0s)) both; }
+.stop.run :is(h3, p) { animation: lit .5s linear calc(var(--t) + .15s) both; }
+@keyframes reach { 0% { background-color: transparent; color: var(--hi); transform: scaleY(1); } 45% { background-color: transparent; color: var(--hi); transform: scaleY(0); } 55% { background-color: var(--blk); color: var(--blk-fg); transform: scaleY(0); } 100% { background-color: var(--blk); color: var(--blk-fg); transform: scaleY(1); } }
+@keyframes line-x { from { transform: scaleX(0); } }
+@keyframes line-y { from { transform: scaleY(0); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.5); } }
+@keyframes rise { from { opacity: 0; transform: scaleY(0); } 1% { opacity: 1; } }
+@keyframes lit { from { opacity: .4; } }
 .vids { margin-top: clamp(2rem, 5vw, 3.5rem); }
 .vids h3 { font-size: 1.5rem; font-stretch: 78%; margin-bottom: 1rem; color: var(--hi); }
 .vgrid { display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
@@ -470,6 +507,15 @@ a:hover > .arrow, a:hover .arrow, .btn:hover .arrow { transform: translateX(.3em
   .seg { width: 100%; }
   .seg button { flex: 1 1 0; justify-content: center; padding-inline: .5rem; }
   .cut .btn { width: 100%; }
+  .tl { --step: 0s; grid-template-columns: minmax(0, 1fr); }
+  .stop { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 1rem; padding-bottom: 2rem; }
+  .stop:last-child { padding-bottom: 0; }
+  .stop > :not(.rail) { grid-column: 2; }
+  .pic { --h: 9.5rem; margin-bottom: .9rem; }
+  .rail { grid-column: 1; grid-row: 1 / span 3; flex-direction: column; margin: 0 0 -2rem; }
+  .stop:last-child .rail { margin-bottom: 0; }
+  .rail i { width: 4px; height: auto; }
+  .stop.run .rail i::after { animation-name: line-y; }
   .cmp { min-width: 0; }
   .cmp th, .cmp td { padding: .75rem .6rem; font-size: .9rem; }
   .cmp thead th { font-size: .7rem; letter-spacing: .06em; }

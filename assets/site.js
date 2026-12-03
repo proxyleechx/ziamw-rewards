@@ -61,6 +61,16 @@
     if (a.getAttribute('href').indexOf('#') === -1 && a.host === location.host && a.pathname === here) { a.setAttribute('aria-current', 'page'); }
   });
 
+  /* ---------- ako začať: trasa od 1 po 3; zastávka sa rozbehne, keď príde do okna ---------- */
+  $$('.tl').forEach(function (tl) {
+    if (calm || !('IntersectionObserver' in window)) { return; }
+    tl.classList.add('wait');
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) { if (it.isIntersecting) { it.target.classList.add('run'); io.unobserve(it.target); } });
+    }, { threshold: 0.45 });
+    $$('.stop', tl).forEach(function (stop) { io.observe(stop); });
+  });
+
   /* ---------- otázky: plynulé otvorenie a zatvorenie ---------- */
   $$('.qa details').forEach(function (box) {
     var head = $('summary', box), body = head && head.nextElementSibling, anim = null;
