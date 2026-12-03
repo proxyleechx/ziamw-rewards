@@ -581,6 +581,20 @@ details.closing > summary::after{transform:none}
 }
 /* široké okno: karta poradia má 568 px, ľavému stĺpcu ostáva 500. Aby sa riadok s kódom zmestil na jeden riadok,
    štítok „Kód" sa schová (čítačka ho stále prečíta) a poznámka vedľa je o stupeň menšia. */
+/* dva stĺpce: pravý stĺpec je vysoký ako ľavý, poradie sa roztiahne, takže siete končia v rovnakej výške ako karta Discordu */
+@media (min-width:1001px){
+  .hero-r{align-self:stretch}
+  .race{flex:1;display:flex;flex-direction:column}
+  .race-rows{flex:1;display:flex;flex-direction:column}
+  .rr{flex:1 0 auto;align-content:center}
+}
+/* užšie dva stĺpce: siete sú po dvoch, pravý stĺpec je vyšší, preto sa naopak ľavý dotiahne a karta Discordu sadne na spodok */
+@media (min-width:1001px) and (max-width:1160px){
+  .hero-l{align-self:stretch;display:flex;flex-direction:column}
+  .hero-l .who{align-self:flex-start}
+  .code-row{margin-bottom:22px}
+  .daily{margin-top:auto}
+}
 @media (min-width:1161px){
   .code .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .code-row{gap:10px 12px}
