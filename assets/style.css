@@ -109,7 +109,7 @@ html[data-theme="light"] .knob .i-moon{opacity:0;transform:rotate(90deg)}
 .play:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sun-d)}
 .play .lg{flex:none;width:44px;height:44px;border-radius:11px;background:#000;object-fit:contain;padding:7px}
 .play b{display:block;font-size:21px;font-weight:800;line-height:1.2}
-.play small{display:block;font-size:14px;font-weight:600;line-height:1.35;opacity:.82}
+.play small{display:block;font-size:14px;font-weight:600;line-height:1.35;opacity:.82;text-wrap:balance}
 .play .ico{margin-left:auto;width:24px;height:24px;transition:transform .2s}
 .play:hover .ico{transform:translateX(5px)}
 .code-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
