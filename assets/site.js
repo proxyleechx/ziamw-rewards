@@ -16,7 +16,7 @@
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
   /* ---------- téma (tmavá je predvolená, voľba sa pamätá) ---------- */
-  var themeBtn = $('#theme');
+  var themeBtn = $('#theme'), replay = []; /* replay: animácie, ktoré sa po prepnutí témy prehrajú znova */
   function setTheme(t) {
     root.dataset.theme = t;
     try { localStorage.setItem('theme', t); } catch (e) { /* súkromný režim */ }
@@ -26,11 +26,12 @@
     themeBtn.setAttribute('aria-checked', String(root.dataset.theme === 'light'));
     themeBtn.addEventListener('click', function () {
       var next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      if (!d.startViewTransition || calm) { setTheme(next); return; }
+      var go = function () { setTheme(next); replay.forEach(function (fn) { fn(); }); };
+      if (!d.startViewTransition || calm) { go(); return; }
       var r = themeBtn.getBoundingClientRect();
       root.style.setProperty('--tx', (r.left + r.width / 2) + 'px');
       root.style.setProperty('--ty', (r.top + r.height / 2) + 'px');
-      d.startViewTransition(function () { setTheme(next); });
+      d.startViewTransition(go);
     });
   }
 
@@ -83,27 +84,36 @@
     });
   }
 
-  /* ---------- ako začať: časová os od 1 po 3; krok sa rozbehne, keď príde do okna ---------- */
+  /* ---------- ako začať: časová os od 1 po 3; krok sa rozbehne, keď príde do okna (a znova po prepnutí témy) ---------- */
   $$('.tl').forEach(function (tl) {
     if (calm || !('IntersectionObserver' in window)) { return; }
-    var steps = $$('.step', tl), left = steps.length;
-    tl.classList.add('wait');
-    var seen = new IntersectionObserver(function (items) {
-      items.forEach(function (it) {
-        if (!it.isIntersecting) { return; }
-        var step = it.target, order = num(step.style.getPropertyValue('--s'));
-        var gap = parseFloat(getComputedStyle(tl).getPropertyValue('--step')) || 0;
-        seen.unobserve(step);
-        step.classList.add('run');
-        /* po dobehnutí sa krok vráti do bežného stavu, aby ďalej fungoval pohyb pri prejdení myšou */
-        setTimeout(function () {
-          step.classList.add('done'); step.classList.remove('run');
-          left -= 1;
-          if (!left) { tl.classList.remove('wait'); }
-        }, (order * gap + 2.4) * 1000);
-      });
-    }, { threshold: 0.4 });
-    steps.forEach(function (step) { seen.observe(step); });
+    var steps = $$('.step', tl), left = 0, timers = [], seen = null;
+    var arm = function () {
+      timers.forEach(clearTimeout);
+      timers = [];
+      if (seen) { seen.disconnect(); }
+      left = steps.length;
+      steps.forEach(function (step) { step.classList.remove('run', 'done'); });
+      tl.classList.add('wait');
+      seen = new IntersectionObserver(function (items) {
+        items.forEach(function (it) {
+          if (!it.isIntersecting) { return; }
+          var step = it.target, order = num(step.style.getPropertyValue('--s'));
+          var gap = parseFloat(getComputedStyle(tl).getPropertyValue('--step')) || 0;
+          seen.unobserve(step);
+          step.classList.add('run');
+          /* po dobehnutí sa krok vráti do bežného stavu, aby ďalej fungoval pohyb pri prejdení myšou */
+          timers.push(setTimeout(function () {
+            step.classList.add('done'); step.classList.remove('run');
+            left -= 1;
+            if (!left) { tl.classList.remove('wait'); }
+          }, (order * gap + 2.4) * 1000));
+        });
+      }, { threshold: 0.4 });
+      steps.forEach(function (step) { seen.observe(step); });
+    };
+    arm();
+    replay.push(arm);
   });
 
   /* ---------- video návody: video, ktoré neexistuje alebo sa nedá prehrať, sa skryje (výpadok siete nie); keď nezostane žiadne, zmizne celý blok ---------- */
@@ -167,10 +177,21 @@
     v.addEventListener('play', start);
   });
 
-  /* ---------- otázky: otáznik poskočí, keď sa otvorí odpoveď ---------- */
+  /* ---------- otázky: otáznik vyplní výšku pod nadpisom a poskočí, keď sa otvorí odpoveď ---------- */
   $$('.faq').forEach(function (faq) {
-    var qm = $('.qm', faq);
-    if (!qm || calm) { return; }
+    var head = $('.faq-h', faq), qm = $('.qm', faq), title = head && $('.sec-t', head), list = head && head.nextElementSibling;
+    if (!qm || !title || !list) { return; }
+    /* meria sa len pri zatvorených otázkach, aby otáznik pri otváraní nemenil veľkosť */
+    var fit = function () {
+      if ($('details[open]', list)) { return; }
+      var free = list.offsetHeight - title.offsetHeight - (parseFloat(getComputedStyle(title).marginBottom) || 0);
+      head.style.setProperty('--qh', Math.max(120, Math.min(free, 380)) + 'px');
+      head.classList.add('fix');
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    if (d.fonts && d.fonts.ready) { d.fonts.ready.then(fit); }
+    if (calm) { return; }
     faq.addEventListener('toggle', function (e) {
       if (!e.target.open) { return; }
       qm.classList.remove('nod');

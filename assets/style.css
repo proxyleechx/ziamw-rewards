@@ -204,30 +204,7 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .deal .rewards strong{font-size:17px}
 .deal .val{font-size:22px}
 
-.more{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:72px}
-.more .card{flex-direction:row;gap:22px;align-items:stretch;transition:transform .2s,border-color .2s}
 /* obe karty: text začína rovnako hore a odkaz sedí rovnako dole; obrázok ožije pri objavení a pri prejdení myšou */
-.more .art{align-self:center}
-.more .card > div{display:flex;flex-direction:column;align-items:flex-start}
-.more .ul{margin-top:auto}
-.more .art :is(.gr,.fr,.bk){transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1) var(--d,0s)}
-.more .art .dr{stroke-dasharray:1}
-.more .card:hover .gr{transform:scaleY(1.08)}
-.more .card:hover .fr{transform:translate(4px,-5px) rotate(-3deg)}
-.more .card:hover .bk{transform:translate(-3px,3px)}
-.more .card.rv.in .art{--t:calc(var(--i,0)*70ms + .25s)}
-.more .card.rv.in .fd{animation:tl-fade .5s linear var(--t) backwards}
-.more .card.rv.in .dr{animation:tl-draw .6s ease-out var(--t) backwards}
-.more .card.rv.in .gr{animation:tl-rise .55s cubic-bezier(.2,.8,.2,1) calc(var(--t) + .1s + var(--d,0s)) backwards}
-.more .card.rv.in .bk{animation:tl-fade .4s linear var(--t) backwards}
-.more .card.rv.in .fr{animation:more-deal .6s cubic-bezier(.3,1.6,.5,1) calc(var(--t) + .2s) backwards}
-@keyframes more-deal{from{opacity:0;transform:translate(-26px,-18px)}}
-.more .card:hover{transform:translateY(-4px);border-color:var(--sun)}
-.more .card.y{background:var(--cream);border-color:var(--cream-line)}
-.more small{font-size:14px;font-weight:600;color:var(--soft)}
-.more .big{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
-.more h3{font-size:26px;font-weight:800;line-height:1.15}
-.more p{color:var(--muted);font-size:16px;margin:8px 0 12px}
 .art{flex:none}
 
 .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
@@ -349,18 +326,21 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 
 /* otázky */
 .faq{display:grid;grid-template-columns:340px 1fr;gap:32px;padding-bottom:84px}
-/* otáznik pod nadpisom: hrubý žltý ťah s tvrdým tieňom ako tlačidlá; nakreslí sa, bodka doskočí,
-   potom sa občas zakýve a pri otvorení otázky poskočí */
-.qm{display:block;width:128px;height:auto;margin:6px 0 0 14px;overflow:visible;transform:rotate(8deg);transform-origin:52% 88%;animation:qm-sway 5s 1.8s ease-in-out infinite}
+/* otáznik pod nadpisom: hrubý žltý ťah s tvrdým tieňom ako tlačidlá. Stojí v strede stĺpca a vypĺňa výšku,
+   ktorá ostane pod nadpisom (skript ju zmeria pri zatvorených otázkach, aby pri otváraní neskákal).
+   Nakreslí sa, bodka doskočí, občas sa zakýve a pri otvorení otázky poskočí. */
+.faq-h{display:flex;flex-direction:column}
+.qm{display:block;flex:1 1 0;min-height:120px;max-height:380px;width:100%;overflow:visible;transform-origin:50% 88%;animation:qm-sway 5s 1.8s ease-in-out infinite}
+.faq-h.fix .qm{flex:none;align-self:center;width:auto;height:var(--qh);aspect-ratio:140/196}
 .qm .dr{stroke-dasharray:1}
 .qm .pp{transform-box:fill-box;transform-origin:center}
 .sec-t.rv:not(.in) + .qm{opacity:0}
 .sec-t.rv.in + .qm .dr{animation:tl-draw .8s cubic-bezier(.6,0,.2,1) .25s backwards}
 .sec-t.rv.in + .qm .pp{animation:tl-pop .45s cubic-bezier(.3,1.6,.5,1) 1s backwards,qm-hop 5s 1.8s ease-in-out infinite}
 .qm.nod{animation:qm-nod .6s cubic-bezier(.3,1.4,.5,1)}
-@keyframes qm-sway{0%,58%,100%{transform:rotate(8deg)}66%{transform:rotate(-6deg)}76%{transform:rotate(14deg)}86%{transform:rotate(4deg)}94%{transform:rotate(10deg)}}
-@keyframes qm-hop{0%,56%,100%{transform:translateY(0)}63%{transform:translateY(-18px)}70%{transform:translateY(0)}76%{transform:translateY(-7px)}82%{transform:translateY(0)}}
-@keyframes qm-nod{0%,100%{transform:rotate(8deg) scale(1)}35%{transform:rotate(-7deg) scale(1.1)}}
+@keyframes qm-sway{0%,58%,100%{transform:rotate(0)}66%{transform:rotate(-9deg)}76%{transform:rotate(7deg)}86%{transform:rotate(-4deg)}94%{transform:rotate(2deg)}}
+@keyframes qm-hop{0%,56%,100%{transform:translateY(0)}63%{transform:translateY(-22%)}70%{transform:translateY(0)}76%{transform:translateY(-9%)}82%{transform:translateY(0)}}
+@keyframes qm-nod{0%,100%{transform:rotate(0) scale(1)}35%{transform:rotate(-8deg) scale(1.08)}}
 details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
 summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;font-weight:600;cursor:pointer;transition:color .15s}
@@ -559,7 +539,7 @@ html[data-theme="light"]{--kick:#1c9e00}
 details.closing > summary::after{transform:none}
 
 /* ---------- menšie obrazovky ---------- */
-.deals > *,.grid2 > *,.more > *,.more .card > div,.hero > *,.dc > *,.lv > *{min-width:0}
+.deals > *,.grid2 > *,.hero > *,.dc > *,.lv > *{min-width:0}
 @media (max-width:1180px){
   nav{gap:8px 18px}
   .links{gap:18px;margin-left:4px}
@@ -578,7 +558,6 @@ details.closing > summary::after{transform:none}
   .hero{grid-template-columns:1fr;padding-top:40px;padding-bottom:64px}
   .hero::before{width:120%;right:-30%;top:40%;height:70%}
   .race{max-width:560px}
-  .more{grid-template-columns:1fr}
   .lv{grid-template-columns:1fr}
   .dc{grid-template-columns:1fr 1fr}
   .dc .art{display:none}
@@ -602,8 +581,8 @@ details.closing > summary::after{transform:none}
   .rail span{width:4px;height:auto;margin:-3px 0}
   .tl .step.run .rail span::after{animation-name:tl-line-y}
   .faq{gap:0}
-  .faq-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-  .qm{width:52px;margin:-6px 10px 0 0}
+  .faq-h{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:16px}
+  .faq .faq-h .qm{flex:none;align-self:auto;width:52px;height:auto;min-height:0;margin:-6px 10px 0 0}
   .dc{grid-template-columns:1fr;padding:28px}
   .dc .btn{width:100%;white-space:normal;line-height:1.2;padding:10px 16px}
   .vgrid{grid-template-columns:1fr}
@@ -622,8 +601,6 @@ details.closing > summary::after{transform:none}
   .yt img{width:104px}
   .hero h1{margin-top:18px}
   .play b{font-size:19px}
-  .more .card{flex-direction:column;align-items:flex-start}
-  .more .art{align-self:flex-start}
   .card{padding:22px}
   .timer span{min-width:40px}
   .frow{gap:4px 24px}
