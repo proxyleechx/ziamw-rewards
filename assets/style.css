@@ -182,7 +182,23 @@ html[data-theme="light"] .rr.first .pz{color:var(--ink)}
 .deal .btn{width:100%}
 
 .more{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:72px}
-.more .card{flex-direction:row;gap:22px;align-items:center;transition:transform .2s,border-color .2s}
+.more .card{flex-direction:row;gap:22px;align-items:stretch;transition:transform .2s,border-color .2s}
+/* obe karty: text začína rovnako hore a odkaz sedí rovnako dole; obrázok ožije pri objavení a pri prejdení myšou */
+.more .art{align-self:center}
+.more .card > div{display:flex;flex-direction:column;align-items:flex-start}
+.more .ul{margin-top:auto}
+.more .art :is(.gr,.fr,.bk){transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1) var(--d,0s)}
+.more .art .dr{stroke-dasharray:1}
+.more .card:hover .gr{transform:scaleY(1.08)}
+.more .card:hover .fr{transform:translate(4px,-5px) rotate(-3deg)}
+.more .card:hover .bk{transform:translate(-3px,3px)}
+.more .card.rv.in .art{--t:calc(var(--i,0)*70ms + .25s)}
+.more .card.rv.in .fd{animation:tl-fade .5s linear var(--t) backwards}
+.more .card.rv.in .dr{animation:tl-draw .6s ease-out var(--t) backwards}
+.more .card.rv.in .gr{animation:tl-rise .55s cubic-bezier(.2,.8,.2,1) calc(var(--t) + .1s + var(--d,0s)) backwards}
+.more .card.rv.in .bk{animation:tl-fade .4s linear var(--t) backwards}
+.more .card.rv.in .fr{animation:more-deal .6s cubic-bezier(.3,1.6,.5,1) calc(var(--t) + .2s) backwards}
+@keyframes more-deal{from{opacity:0;transform:translate(-26px,-18px)}}
 .more .card:hover{transform:translateY(-4px);border-color:var(--sun)}
 .more .card.y{background:var(--cream);border-color:var(--cream-line)}
 .more small{font-size:14px;font-weight:600;color:var(--soft)}
@@ -540,6 +556,7 @@ details.closing > summary::after{transform:none}
   .hero h1{margin-top:18px}
   .play b{font-size:19px}
   .more .card{flex-direction:column;align-items:flex-start}
+  .more .art{align-self:flex-start}
   .card{padding:22px}
   .timer span{min-width:40px}
   .frow{gap:4px 24px}
